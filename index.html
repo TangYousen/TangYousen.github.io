@@ -358,79 +358,43 @@ footer{font-size:14px}
 }
 
 
-/* Editorial layout: restrained reading width, Stanford white and cardinal. */
-:root{--bg:#ffffff;--red:#8c1515;--red-dark:#721212;--ink:#202124;--muted:#555b61;--line:#e5e7eb;color-scheme:light}
-html,body{background-color:#fff!important;background-image:none!important;color:#202124}
-body{margin:0;font-size:17px;line-height:1.72}
-.layout,main,.side,.mobile-toc,section,.research-map,.research-figure,.research-stage,
-.scene,.memory-view,.pub-list,.experience-list,.pub,.experience,.personal,footer{
- background-color:#fff!important;background-image:none!important
-}
-.layout{width:min(1260px,calc(100% - 64px));margin-inline:auto;gap:42px}
-@media(min-width:1121px){
- .layout{grid-template-columns:280px minmax(0,1fr);gap:42px;padding-top:42px}
- .side{min-height:calc(100vh - 84px);padding:0 22px 28px 0;border-right:1px solid #e5e7eb}
- .portrait{width:220px}
- .side h1{font-size:35px;line-height:1.14;margin-top:20px;letter-spacing:-.8px}
- .cn{font-size:17px;margin:5px 0 15px}
- .side .role,.side .current{font-size:16px;line-height:1.55}
- .side .school{font-size:17px}
- .links{font-size:15px;gap:17px;margin-bottom:30px}
- .toc{padding-top:18px}
- .toc a{font-size:19px;min-height:48px;padding:8px 13px}
-}
-main{max-width:938px;min-width:0}
-.hello,h2.section-title{font-size:28px;line-height:1.28;color:#8c1515;font-weight:700}
-.intro{font-size:18px;line-height:1.75}
-.news-list li{font-size:17px}
-.news-list time{font-size:15px}
-.pub h3,.exp-top h3{font-size:20px;line-height:1.4}
-.authors,.venue,.venue-context,.exp-date{font-size:15px}
-.desc-body,.exp-project,.exp-highlights{font-size:16.5px;line-height:1.68}
-.exp-role{font-size:16px}
-.awards li{font-size:17px}
-.awards .rank{font-size:15px}
-.research-question{font-size:17px;line-height:1.65}
-.memory-view h4{font-size:19px;line-height:1.4}
-.memory-status{font-size:15px}
-.research-topics button{font-size:14.5px}
-.memory-question{font-size:15.5px;line-height:1.55}
-.demo-caption{font-size:14px}
-.toc{border-top-color:#e5e7eb}
-.toc a{color:#555b61}
-.toc a.active{color:#8c1515;border-left-color:#8c1515}
-a{color:#8c1515}
-h2.section-title{border-bottom-color:#e5e7eb}
-.pub,.experience{border-bottom-color:#e5e7eb}
-.portrait{background:#f2f3f5}
-.exp-logo{background:#fff}
+/* Final layout: restrained reading width, larger imagery, Stanford white and cardinal. */
+:root{--bg:#fff!important;--ink:#202124;--muted:#50545a;--red:#8c1515;--red-dark:#721212;--line:#e2e5e8;--sidebar:280px;color-scheme:light}
+html,body{background:#fff!important;background-color:#fff!important;background-image:none!important;color:#202124!important}
+body::before,body::after,main::before,main::after{background:none!important;content:none!important}
+.layout,main,.side,.mobile-toc,section,.research-map,.research-figure,.research-stage,.scene,.memory-view,.pub-list,.experience-list,.pub,.experience,.personal,footer{background:#fff!important;background-color:#fff!important;background-image:none!important}
+.layout{width:min(1380px,calc(100% - 80px));margin-inline:auto;grid-template-columns:280px minmax(0,1fr);gap:44px;padding:42px 0 48px}
+main{min-width:0;max-width:none}
+.side{min-width:0;min-height:calc(100vh - 84px);padding:0 22px 28px 0;border-right:1px solid #e2e5e8}
+.portrait{width:190px;max-width:100%;aspect-ratio:1;background:#fff!important}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.side h1{font-size:34px;line-height:1.15;letter-spacing:-.7px;margin:18px 0 5px}
+.side .cn{font-size:16px}.side .role,.side .current{font-size:16px;line-height:1.58}.side .school{font-size:17px;line-height:1.5}
+.links{font-size:15px;gap:16px}.toc{padding-top:18px}.toc a{font-size:19px;line-height:1.4;min-height:47px;padding:8px 13px;color:#50545a}.toc a.active{color:#8c1515;border-left-color:#8c1515}
+body{font-size:17px;line-height:1.7}.hello,h2.section-title{font-size:30px;line-height:1.25}.intro{font-size:18px;line-height:1.76;max-width:900px}
+.research-head h3{font-size:22px}.research-question{font-size:18px;line-height:1.65}.memory-view h4{font-size:21px;line-height:1.35}.memory-status{font-size:16px}.research-topics button{font-size:16px}.memory-question{font-size:17px;line-height:1.6}.demo-caption{font-size:15px}
+.news-list li{font-size:17px;line-height:1.7}.news-list time{font-size:15px}
+.pub{grid-template-columns:minmax(300px,42%) minmax(0,1fr);gap:26px;align-items:start;min-height:0;padding:20px 0}
+.media{width:100%;max-width:500px;max-height:none;overflow:visible;align-self:start}.media:not(.chart-preview){height:auto;min-height:0}
+.media img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;object-position:center top}
+.pub h3,.exp-top h3{font-size:21px;line-height:1.4}.authors,.venue,.venue.secondary,.venue-context{font-size:16px;line-height:1.6}.desc-body{font-size:17px;line-height:1.7;max-width:760px}
+.experience{grid-template-columns:118px minmax(0,1fr);column-gap:22px;align-items:start;padding:22px 0}
+.exp-logo{width:102px;height:102px;min-width:102px;padding:4px;margin-top:3px;display:grid;place-items:center;background:#fff!important}
+.exp-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.exp-date{font-size:15px}.exp-role{font-size:16px}.exp-project{font-size:18px;line-height:1.45}.exp-highlights{font-size:16px;line-height:1.7;padding-left:21px}
+.awards li{font-size:17px}.awards .rank{font-size:15px}.personal p{font-size:17px}footer{font-size:14px}
+a{color:#8c1515}.hello,h2.section-title{color:#8c1515}h2.section-title{border-bottom-color:#e2e5e8}.pub,.experience{border-bottom-color:#e2e5e8}
 @media(min-width:701px) and (max-width:1120px){
- .layout{width:calc(100% - 48px);grid-template-columns:230px minmax(0,1fr);gap:30px}
- .side{min-height:calc(100vh - 72px);padding-right:17px;border-right:1px solid #e5e7eb}
- .portrait{width:185px}
- .side h1{font-size:29px}
- .side .role,.side .current{font-size:14.5px}
- .toc a{font-size:17px;min-height:43px}
- main{max-width:none}
- body{font-size:16px}
- .intro,.desc-body,.exp-project,.exp-highlights{font-size:16px}
+ .layout{width:calc(100% - 56px);grid-template-columns:245px minmax(0,1fr);gap:30px}.side{padding-right:16px}.portrait{width:175px}.side h1{font-size:30px}.toc a{font-size:17px;min-height:43px}
+ .pub{grid-template-columns:minmax(230px,40%) minmax(0,1fr);gap:18px}.experience{grid-template-columns:94px minmax(0,1fr);gap:17px}.exp-logo{width:82px;height:82px;min-width:82px}
 }
 @media(max-width:700px){
- html,body{background:#fff!important}
- .layout{width:calc(100% - 30px)}
- .profile{grid-template-columns:108px minmax(0,1fr);column-gap:15px}
- .portrait{width:108px}
- .side h1{font-size:26px}
- .side .role,.side .current{font-size:14px}
- .side .school{font-size:15px}
- .links{font-size:14px}
- .mobile-toc{background:#fff!important}
- .mobile-toc a{font-size:14px;min-height:38px}
- body{font-size:15.5px;line-height:1.68}
- .intro,.desc-body,.exp-project,.exp-highlights{font-size:15.5px}
- .memory-view h4{font-size:17px}
- .memory-status,.memory-question{font-size:14px}
- .research-topics button{font-size:13px}
+ html,body{background:#fff!important;background-image:none!important}.layout{display:block;width:calc(100% - 30px);padding:24px 0 36px}
+ .side{position:static;min-height:0;padding:0 0 18px;border:0;margin-bottom:16px}.profile{grid-template-columns:120px minmax(0,1fr);column-gap:16px}.portrait{width:120px}
+ .side h1{font-size:27px;margin-top:0}.side .role,.side .current{font-size:14px}.side .school{font-size:15px}.side .toc{display:none}.mobile-toc{background:#fff!important}.mobile-toc a{font-size:14px;min-height:38px}
+ body{font-size:16px;line-height:1.68}.intro{font-size:16.5px;line-height:1.7}.hello,h2.section-title{font-size:26px}
+ .pub{grid-template-columns:1fr;gap:13px}.media{max-width:100%;width:100%}.media img{width:100%;height:auto;max-height:none;object-fit:contain}
+ .experience{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:18px 0}.exp-logo{width:68px;height:68px;min-width:68px}.exp-project{font-size:16px}.exp-highlights{font-size:15px;line-height:1.65}.desc-body{font-size:15.5px}
 }
 </style>
 </head>
