@@ -23,7 +23,7 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.65 var(--font);-webki
 a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
 button{font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 [hidden]{display:none!important}.skip{position:absolute;left:16px;top:-100px;background:white;padding:10px 16px;z-index:99}.skip:focus{top:12px}
-.layout{width:min(1320px,calc(100% - 90px));margin:0 auto;padding:48px 0 44px;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);gap:48px;align-items:start}
+.layout{width:min(1400px,calc(100% - 80px));margin:0 auto;padding:48px 0 44px;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);gap:40px;align-items:start}
 .side{position:sticky;top:36px;max-height:calc(100dvh - 58px);overflow:auto;scrollbar-width:thin;scrollbar-color:transparent transparent;padding:0 18px 16px 0}
 .side:hover{scrollbar-color:#ddd transparent}
 .portrait{width:157px;aspect-ratio:1;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:4px;background:#f3f3f3}
@@ -54,7 +54,7 @@ h2.section-title{border-bottom:1px solid var(--line);padding:0 0 10px}
 .hotspot{position:absolute;width:25px;height:25px;transform:translate(-50%,-50%);border-radius:50%;background:transparent;border:0;padding:0;cursor:pointer;z-index:1}
 .hotspot::before{content:"";display:block;margin:auto;width:10px;height:10px;border-radius:50%;border:1.4px solid #fff;background:#858585;box-shadow:0 0 0 1px #999}
 .hotspot:hover::before,.hotspot[aria-pressed=true]::before{background:var(--red);box-shadow:0 0 0 2px #8c151544}
-.research-panel{min-width:0;min-height:190px;padding:2px 0 2px 17px;border-left:1px solid var(--line)}
+.research-panel{min-width:0;min-height:165px;padding:2px 0 2px 5px}
 .research-tabs{display:flex;flex-wrap:wrap;gap:7px 13px;align-items:center;margin:0 0 17px}
 .research-tabs button{border:0;border-bottom:1px solid transparent;background:none;padding:0 0 3px;color:#797979;cursor:pointer;font-size:12.5px;white-space:nowrap;font-weight:500}
 .research-tabs button[aria-pressed=true]{color:var(--red);border-bottom-color:var(--red);font-weight:700}.research-tabs button:hover{color:var(--red)}
@@ -66,10 +66,10 @@ h2.section-title{border-bottom:1px solid var(--line);padding:0 0 10px}
 .news-list time{font-size:12.8px;color:#707070;font-variant-numeric:tabular-nums;padding-top:1px}
 .news-list strong{color:var(--red);font-weight:650}
 .pub-list,.experience-list{background:none;border:0;overflow:visible}
-.pub{display:grid;grid-template-columns:minmax(245px,32.5%) minmax(0,1fr);align-items:center;gap:23px;padding:21px 0 23px;border-bottom:1px solid var(--line);scroll-margin-top:26px}
+.pub{display:grid;grid-template-columns:minmax(270px,38%) minmax(0,1fr);align-items:start;gap:24px;padding:16px 0 17px;border-bottom:1px solid var(--line);scroll-margin-top:26px}
 .pub:first-child{padding-top:5px}.pub:last-child{border:0;padding-bottom:0}
 .pub:target,.experience:target{outline:1px solid #d8b2b2;outline-offset:5px}
-.media{display:block;min-width:0;margin:0;background:none;border:0;overflow:visible;align-self:center;line-height:0}
+.media{display:block;min-width:0;margin:0;background:none;border:0;overflow:visible;align-self:start;line-height:0}
 .media img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
 .fallback{color:var(--muted);font-size:13px;text-align:center;line-height:1.5;padding:10px}
 .pub .details{min-width:0}
@@ -77,9 +77,9 @@ h2.section-title{border-bottom:1px solid var(--line);padding:0 0 10px}
 .pub h3 a{color:#252525}.pub h3 a:hover{color:var(--red)}
 .authors{font-size:13px;line-height:1.5;color:#555;margin:0 0 5px}
 .authors strong{font-weight:700;color:var(--ink)}.contrib{font-size:12px;color:#777}
-.venue-line{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 6px;line-height:1.4}
+.venue-line{display:flex;align-items:baseline;gap:5px 13px;flex-wrap:wrap;margin:0 0 6px;line-height:1.4}
 .venue,.venue.secondary{display:inline;color:var(--red);background:none;border:0;padding:0;font-weight:650;font-size:13px;white-space:normal}
-.venue-context{font-size:12px;color:#686868;font-weight:400}
+.venue-context{font-size:13px;color:#323232;font-weight:700}
 .desc-body{font-size:13.8px;line-height:1.58;color:#474747;margin:0 0 7px}
 .p-links{display:flex;flex-wrap:wrap;gap:12px;line-height:1.4}
 .p-links a{font-size:12.8px;font-weight:650;color:var(--red);white-space:nowrap}
@@ -113,13 +113,13 @@ h2.section-title{border-bottom:1px solid var(--line);padding:0 0 10px}
 footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px}
 @media(max-width:1120px){
  .layout{width:calc(100% - 64px);gap:32px;--sidebar:185px}.side{padding-right:12px}
- .pub{grid-template-columns:minmax(195px,32%) minmax(0,1fr);gap:19px}
+ .pub{grid-template-columns:minmax(230px,37%) minmax(0,1fr);gap:19px}
  .research-figure{grid-template-columns:minmax(0,1.6fr) minmax(205px,1fr);gap:15px}
- .research-panel{padding-left:13px}.research-tabs{gap:6px 10px}
+ .research-panel{padding-left:0}.research-tabs{gap:6px 10px}
 }
 @media(max-width:870px) and (min-width:701px){
  .layout{width:calc(100% - 44px);gap:25px;--sidebar:165px}.portrait{width:133px}.side h1{font-size:22px}
- .pub{grid-template-columns:minmax(155px,30%) minmax(0,1fr);gap:14px}
+ .pub{grid-template-columns:minmax(170px,36%) minmax(0,1fr);gap:14px}
  .research-figure{grid-template-columns:1fr;gap:6px}.research-panel{padding:7px 0 0;border-left:0;border-top:1px solid var(--line);min-height:125px}
  .research-tabs{margin-bottom:8px}
  .exp-top{grid-template-columns:1fr;gap:3px}.experience{grid-template-columns:58px 1fr;gap:14px}.exp-logo{width:58px;height:58px}
@@ -140,7 +140,7 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
  .research-tabs{gap:10px 17px;margin-bottom:8px}.research-tabs button{font-size:12px}
  .research-panel h4{font-size:14px}.research-panel p{font-size:13px}.scene-caption{font-size:10px}
  .news-list li{grid-template-columns:74px minmax(0,1fr);gap:6px;font-size:13.6px}.news-list time{font-size:12px}
- .pub{grid-template-columns:1fr;gap:13px;padding:21px 0}.media{width:100%;max-width:460px}
+ .pub{grid-template-columns:1fr;gap:10px;padding:16px 0}.media{width:100%;max-width:460px}
  .pub h3{font-size:16px}.desc-body{font-size:13.6px}
  .chart-preview{max-width:340px}
  .experience{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:15px 0}.exp-logo{width:52px;height:52px;padding:4px}
@@ -201,7 +201,7 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
           <h3>Research interests</h3>
           <button type="button" class="demo-toggle" id="demo-toggle" aria-label="Pause conceptual animation">Pause</button>
         </div>
-        <p class="research-question">How can a robot retain what it has seen and done, and use that knowledge to act in a changing 3D environment?</p>
+        <p class="research-question">How can robots maintain an understanding of a changing 3D scene and its interaction history, then adapt and reuse learned skills?</p>
         <figure class="research-figure">
           <div>
             <div class="scene" id="research-scene">
@@ -211,7 +211,7 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
               <button type="button" class="hotspot" data-stage="planning" aria-pressed="false" title="Replan around the barrier" aria-label="Replan around the barrier"></button>
               <button type="button" class="hotspot" data-stage="learning" aria-pressed="false" title="Execute a manipulation skill" aria-label="Execute a manipulation skill"></button>
             </div>
-            <figcaption class="scene-caption">Illustrative task: retrieving an object after it becomes occluded.</figcaption>
+            <figcaption class="scene-caption">Illustration of scene memory and long-horizon manipulation.</figcaption>
           </div>
           <div class="research-panel">
             <div class="research-tabs" aria-label="Research stages">
@@ -247,8 +247,8 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
           </a>
           <div class="details">
             <h3><a href="https://arxiv.org/abs/2603.11566" target="_blank" rel="noopener">R4Det: 4D Radar-Camera Fusion for High-Performance 3D Object Detection</a></h3>
-            <p class="authors">Zhongyu Xia, <strong>Yousen Tang</strong>, Yongtao Wang, Zhifeng Wang, Weijun Qin <span class="contrib">(first student author)</span></p>
-            <div class="venue-line"><span class="venue">CVPR 2026 (accepted)</span></div>
+            <p class="authors">Zhongyu Xia, <strong>Yousen Tang</strong>, Yongtao Wang, Zhifeng Wang, Weijun Qin</p>
+            <div class="venue-line"><span class="venue">CVPR 2026 (accepted)</span><strong class="venue-context">First student author</strong></div>
             <p class="desc-body">R4Det addresses sparse radar observations and geometric ambiguity in 3D detection through pose-free temporal fusion, metric-depth supervision, and instance-guided refinement. It achieves 47.29% 3D mAP on TJ4DRadSet (+5.47 pp) and 83.68% driving-corridor 3D mAP on View-of-Delft.</p>
             <div class="p-links"><a href="https://arxiv.org/abs/2603.11566" target="_blank" rel="noopener">[Paper]</a><a href="https://github.com/VDIGPKU/R4Det" target="_blank" rel="noopener">[Code]</a></div>
           </div>
@@ -259,8 +259,8 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
           </a>
           <div class="details">
             <h3><a href="https://arxiv.org/abs/2605.29416" target="_blank" rel="noopener">3DVLA: Enhancing Vision-Language-Action Models via 3D Spatial and Instance Understanding</a></h3>
-            <p class="authors">Zhongyu Xia*, <strong>Yousen Tang*</strong>, Bingqing Wei, Yongtao Wang <span class="contrib">(* equal contribution)</span></p>
-            <div class="venue-line"><span class="venue">CVPR 2027 (submitted)</span></div>
+            <p class="authors">Zhongyu Xia*, <strong>Yousen Tang*</strong>, Bingqing Wei, Yongtao Wang</p>
+            <div class="venue-line"><span class="venue">CVPR 2027 (submitted)</span><strong class="venue-context">* Equal contribution</strong></div>
             <p class="desc-body">3DVLA incorporates multi-view spatial and instance understanding into pretrained vision-language-action models. Coordinate-conditioned feature completion and uncertainty-guided geometric routing help recover occluded geometry, improving X-VLA success on RoboTwin 2.0 Hard from 39.0% to 48.2%.</p>
             <div class="p-links"><a href="https://arxiv.org/abs/2605.29416" target="_blank" rel="noopener">[Paper]</a></div>
           </div>
@@ -386,9 +386,9 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
     let active='perception',playing=!reduce.matches,visible=true,elapsed=1.25,last=0,frame=0;
     const stages={
       perception:{time:1.25,title:'Observe the scene',text:'Reliable geometry starts with noisy, partial observations. My R4Det work explored temporal fusion of radar and camera measurements.',href:'#r4det',link:'R4Det'},
-      representation:{time:7.1,title:'Remember what is no longer visible',text:'A moving barrier hides the cup. Rather than discard the observation, I want robots to preserve object identity, geometry and interaction history over time. My 3DVLA work is a starting point for geometry-aware action.',href:'#3dvla',link:'3DVLA'},
-      planning:{time:12.1,title:'Replan using retained state',text:'The robot uses the remembered location to navigate around the barrier and verify the target from a new viewpoint. This connects my interests in persistent scene understanding and constrained planning.',href:'#mapf',link:'Multi-agent planning'},
-      learning:{time:18.5,title:'Act and update the scene',text:'A manipulation policy retrieves the cup and changes the scene. I study how demonstrations affect the capacity and generalization of learned skills, with the goal of reusing them across interactions.',href:'#bc',link:'Behavioral cloning report'}
+      representation:{time:7.1,title:'Maintain scene memory',text:'The cup disappears from view, but its estimated position and identity remain in memory. My 3DVLA work on occluded geometry is a starting point for studying persistent 3D representations.',href:'#3dvla',link:'3DVLA'},
+      planning:{time:12.1,title:'Plan from memory',text:'The robot plans a route around the barrier from the remembered scene, then checks its estimate from a new viewpoint. I am interested in how such representations support long-horizon planning.',href:'#mapf',link:'Multi-agent planning'},
+      learning:{time:18.5,title:'Act, update and reuse',text:'Grasping the cup changes the scene. The robot must retain the result of its action for later tasks. My behavioral cloning research studies how demonstrations shape learned skills and their generalization.',href:'#bc',link:'Behavioral cloning report'}
     };
     const buttons=Array.from(document.querySelectorAll('[data-stage]'));
     const pins=Array.from(scene.querySelectorAll('.hotspot'));
@@ -474,10 +474,10 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
       tube([x,y,z+.223],[x,y,z+.229],.085,['#f0e8e8','#cdafaf','#cdafaf'],12);
     }
     function shadow(x,y){const p=project([x,y,.015]);ctx.fillStyle='rgba(65,77,90,.09)';ctx.beginPath();ctx.ellipse(p[0],p[1],43,16,0,0,Math.PI*2);ctx.fill();}
-    function boxesOverlay(center){
+    function boxesOverlay(center,color='#8c1515',width=1.5){
       const [x,y,z]=center;
       const b=[[x-.20,y-.20,z],[x+.20,y-.20,z],[x+.20,y+.20,z],[x-.20,y+.20,z],[x-.20,y-.20,z+.40],[x+.20,y-.20,z+.40],[x+.20,y+.20,z+.40],[x-.20,y+.20,z+.40]];
-      [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,c])=>line(b[a],b[c],'#8c1515',1.5,[4,3]));
+      [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,c])=>line(b[a],b[c],color,width,[4,3]));
     }
     function pathArrow(a,b,color){
       line(a,b,color,2,[5,4]);
@@ -542,13 +542,19 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
       if(active==='representation'){
         const a=[x+.11,y,1.39],b=[2.91,2.39,1.25];
         line(a,b,'#8c1515',1.5,[5,4]);
-        boxesOverlay(cup);note('Last observed pose',cup,-4,-33,'#8c1515');
+        boxesOverlay(cup);note('Remembered pose',cup,4,-36,'#8c1515');
         note('Occluder',[2.95,occluderY,1.45],-50,-12,'#666');
       }
       if(active==='planning'){boxesOverlay(cup);note('Revisit target',cup,-4,-33,'#8c1515')}
       if(active==='learning'){
         line(shoulder,elbow,'#8c1515',1.5,[4,3]);line(elbow,gripper,'#8c1515',1.5,[4,3]);
-        if(lift>.35){boxesOverlay(cup);note('Updated pose',cup,8,-26,'#8c1515')}
+        if(lift>.35){
+          const previous=[4.73,2.26,.94];
+          boxesOverlay(previous,'#949494',1);
+          pathArrow([4.98,2.26,.97],[4.98,2.26,.97+.36*lift],'#8c1515');
+          note('Previous pose',previous,27,16,'#646464');
+          boxesOverlay(cup);note('Updated pose',cup,17,-32,'#8c1515');
+        }
         else note('Reach & grasp',cup,8,-26,'#8c1515');
       }
       placePins({perception:[mast[0],mast[1],mast[2]+.13],representation:[cup[0],cup[1],cup[2]+.43],planning:[2.62,3.60,.045],learning:[gripper[0]+.16,gripper[1]+.12,gripper[2]-.09]});
