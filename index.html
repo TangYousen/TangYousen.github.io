@@ -269,6 +269,96 @@ html,body,.layout,main,.side,.mobile-toc{background:#ffffff}
 .research-topics button:hover{color:var(--red)}
 .memory-question{font-size:14px;line-height:1.55;color:#353535;margin:0;min-height:4.6em}
 @media(max-width:900px){.memory-status,.memory-question{min-height:0}.memory-status{margin-bottom:8px}.research-topics{gap:6px 16px}.memory-question{margin-bottom:7px}}
+
+  
+/* Final readability pass: larger type, stronger sidebar presence, and a strictly white canvas. */
+html,body,.layout,main,.side,.mobile-toc,.research-map,.research-figure,.research-stage,
+.pub-list,.experience-list,.pub,.experience,.personal,footer{background-color:#fff!important}
+:root{--bg:#fff;--red:#8c1515;--red-dark:#65100f;--ink:#202124;--muted:#50545a;--line:#dedede}
+body{font-size:17px;line-height:1.7;color:#202124}
+.layout{width:min(1500px,calc(100% - 48px));gap:42px}
+@media(min-width:1121px){
+  .layout{--sidebar:270px}
+  .side{padding-right:12px}
+  .portrait{width:220px}
+  .side h1{font-size:34px;letter-spacing:-.9px;margin-top:19px}
+  .cn{font-size:16px}
+  .side .role,.side .current{font-size:15.5px;line-height:1.58}
+  .side .school{font-size:17px}
+  .links{font-size:15px;gap:16px;margin-bottom:29px}
+  .toc{padding-top:17px}
+  .toc a{font-size:18px;min-height:44px;padding:7px 12px}
+}
+.hello,h2.section-title{font-size:29px;line-height:1.28}
+.intro{font-size:18px;line-height:1.75}
+.research-head h3{font-size:20px}
+.research-question{font-size:17px;line-height:1.68}
+.memory-view h4{font-size:18px}
+.memory-status{font-size:16px;line-height:1.6}
+.research-topics button{font-size:15.5px}
+.memory-question{font-size:15.5px;line-height:1.65}
+.demo-caption{font-size:15px;line-height:1.65}
+.news-list li{font-size:17px;line-height:1.65}
+.news-list time{font-size:15px}
+.pub h3{font-size:20px;line-height:1.4}
+.authors{font-size:16px;line-height:1.6}
+.venue,.venue.secondary,.venue-context{font-size:16px}
+.desc-body{font-size:17px;line-height:1.68}
+.p-links a{font-size:15.5px}
+.exp-top h3{font-size:20px}
+.exp-date{font-size:15px}
+.exp-role{font-size:16px}
+.exp-project,.exp-highlights{font-size:17px;line-height:1.68}
+.awards li{font-size:17px}
+.awards .rank{font-size:15px}
+.personal h3{font-size:19px}
+.personal p{font-size:17px}
+footer{font-size:14px}
+@media(min-width:871px) and (max-width:1120px){
+  .layout{width:calc(100% - 44px);gap:30px;--sidebar:220px}
+  .portrait{width:185px}
+  .side h1{font-size:29px}
+  .side .role,.side .current{font-size:14.5px}
+  .toc a{font-size:16.5px;min-height:41px}
+}
+@media(min-width:701px) and (max-width:870px){
+  .layout{width:calc(100% - 36px);gap:23px;--sidebar:190px}
+  .portrait{width:160px}
+  .side h1{font-size:25px}
+  .toc a{font-size:15.5px;min-height:39px}
+  body{font-size:16px}
+  .intro,.desc-body,.exp-project,.exp-highlights{font-size:16px}
+}
+@media(max-width:700px){
+  body{font-size:16px;line-height:1.68}
+  .layout{width:calc(100% - 30px)}
+  .profile{grid-template-columns:108px minmax(0,1fr);column-gap:16px}
+  .portrait{width:108px}
+  .side h1{font-size:26px;line-height:1.2}
+  .cn{font-size:14px}
+  .side .role,.side .current{font-size:14px;line-height:1.5}
+  .side .school{font-size:15px}
+  .links{font-size:14px;gap:14px}
+  .mobile-toc a{font-size:14px;min-height:36px;padding:6px 10px}
+  .hello,h2.section-title{font-size:26px}
+  .intro{font-size:16.5px;line-height:1.7}
+  .research-question{font-size:15.5px}
+  .research-head h3{font-size:18px}
+  .research-topics button{font-size:14px}
+  .memory-view h4{font-size:15px}
+  .memory-status,.memory-question{font-size:14px}
+  .demo-caption{font-size:14px}
+  .news-list li{font-size:15.5px}
+  .pub h3{font-size:18.5px}
+  .authors,.venue,.venue.secondary,.venue-context{font-size:14.5px}
+  .desc-body{font-size:15.5px}
+  .exp-top h3{font-size:18px}
+  .exp-role{font-size:14.5px}
+  .exp-project,.exp-highlights{font-size:15.5px}
+  .awards li{font-size:15.5px}
+  .personal p{font-size:15.5px}
+}
+
 </style>
 </head>
 <body>
