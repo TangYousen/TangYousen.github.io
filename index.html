@@ -589,6 +589,49 @@ a{color:#8c1515!important}
   }
 }
 
+
+/* Sidebar fit: show the complete table of contents without an inner scrollbar. */
+@media(min-width:701px){
+  .side{
+    max-height:none!important;
+    overflow:visible!important;
+    position:sticky!important;
+    top:24px!important;
+    padding-top:18px!important;
+    padding-bottom:18px!important;
+  }
+  .portrait{margin-bottom:16px!important}
+  .side .cn{margin-bottom:11px!important}
+  .side .role,.side .current{margin-bottom:5px!important;line-height:1.48!important}
+  .side .school{margin-bottom:5px!important;line-height:1.42!important}
+  .links{margin:12px 0 14px!important;padding-bottom:13px!important}
+  .toc-heading{
+    display:block!important;
+    margin:0 0 8px!important;
+    padding:0 13px 8px!important;
+    color:#666d75!important;
+    font-size:15px!important;
+    line-height:1.35!important;
+    font-weight:700!important;
+    letter-spacing:.045em!important;
+    text-transform:uppercase!important;
+    border-bottom:1px solid #e5e7eb!important;
+  }
+  .toc a{
+    min-height:42px!important;
+    padding:6px 12px!important;
+    margin:2px 0!important;
+    font-size:19px!important;
+  }
+}
+@media(min-width:701px) and (max-width:1120px){
+  .side{max-height:none!important;overflow:visible!important}
+  .toc a{min-height:39px!important;font-size:17px!important}
+}
+@media(max-width:700px){
+  .toc-heading{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -609,6 +652,7 @@ a{color:#8c1515!important}
       </div>
     </div>
     <nav class="toc" aria-label="On this page">
+      <div class="toc-heading">On this page</div>
       <a href="#about" class="active" aria-current="location">About</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
