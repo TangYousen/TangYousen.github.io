@@ -358,20 +358,55 @@ footer{font-size:14px}
 }
 
 
-/* Quiet, neutral canvas: remove the yellow cast without flattening everything to white. */
-html{background:#f5f6f7}
-body{background:#f5f6f7!important;color:#202124}
+/* Final visual direction: neutral near-white, cardinal accents, and a clearly legible profile rail. */
+:root{--red:#8c1515;--red-dark:#65100f;--ink:#242424;--muted:#555b61;--line:#e3e5e7}
+html,body{background:#fafafa!important;color:#242424}
 .layout,main,.side,.mobile-toc,.research-map,.research-figure,.research-stage,
 .pub-list,.experience-list,.pub,.experience,.personal,footer{background:transparent!important}
-.toc{border-top-color:#dfe1e4}
-.toc a{color:#5f6368}
+.layout{width:min(1480px,calc(100% - 64px));gap:48px}
+@media(min-width:1121px){
+  .layout{grid-template-columns:290px minmax(0,1fr);gap:48px}
+  .side{padding-right:16px}
+  .portrait{width:224px}
+  .side h1{font-size:35px;line-height:1.18;margin-top:20px;letter-spacing:-.8px}
+  .cn{font-size:16px;margin-bottom:14px}
+  .side .role,.side .current{font-size:16px;line-height:1.6}
+  .side .school{font-size:17px}
+  .links{font-size:15px;gap:16px;margin:0 0 30px}
+  .toc{padding-top:18px}
+  .toc a{font-size:18px;min-height:46px;padding:8px 13px;color:#555b61}
+}
+@media(min-width:701px) and (max-width:1120px){
+  .layout{width:calc(100% - 48px);grid-template-columns:230px minmax(0,1fr);gap:32px}
+  .portrait{width:184px}
+  .side h1{font-size:29px}
+  .side .role,.side .current{font-size:14.5px}
+  .toc a{font-size:16.5px;min-height:42px}
+}
+@media(max-width:700px){
+  .layout{width:calc(100% - 30px)}
+  .profile{grid-template-columns:112px minmax(0,1fr);column-gap:16px}
+  .portrait{width:112px}
+  .side h1{font-size:26px}
+  .side .role,.side .current{font-size:14px}
+  .side .school{font-size:15px}
+  .links{font-size:14px;gap:14px}
+  .mobile-toc a{font-size:14px;min-height:37px}
+}
+.toc{border-top-color:#e3e5e7}
+.toc a{color:#555b61}
 .toc a.active{color:#8c1515;border-left-color:#8c1515}
 a{color:#8c1515}
 .hello,h2.section-title{color:#8c1515}
-h2.section-title{border-bottom-color:#dfe1e4}
-.pub,.experience{border-bottom-color:#dfe1e4}
-.portrait{background:#eceff1}
+h2.section-title{border-bottom-color:#e3e5e7}
+.pub,.experience{border-bottom-color:#e3e5e7}
+.portrait{background:#f0f1f2}
 .exp-logo{background:transparent}
+body{font-size:17px;line-height:1.7}
+.intro{font-size:18px;line-height:1.75}
+.news-list li{font-size:17px}
+.pub h3{font-size:20px}
+.desc-body,.exp-project,.exp-highlights{font-size:17px}
 </style>
 </head>
 <body>
