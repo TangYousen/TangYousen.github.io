@@ -256,6 +256,19 @@ body{font-size:16px;line-height:1.65;color:var(--ink);-webkit-font-smoothing:aut
   .experience{grid-template-columns:60px minmax(0,1fr);column-gap:12px}
   .exp-logo{width:57px;height:57px;padding:2px}
 }
+
+/* Stanford cardinal accents on neutral white, including the research demonstration. */
+html,body,.layout,main,.side,.mobile-toc{background:#ffffff}
+:root{--red:#8c1515;--red-dark:#65100f;--ink:#222;--muted:#555;--line:#dedede}
+.task-caption{color:#666;font-size:13px;margin-bottom:4px}
+.memory-view h4{font-size:17px;font-weight:700;line-height:1.4;margin:0 0 7px}
+.memory-status{font-size:14px;color:#555;margin:0 0 17px;min-height:2.6em;line-height:1.5}
+.research-topics{display:flex;flex-wrap:wrap;gap:5px 13px;margin:0 0 9px}
+.research-topics button{font:inherit;font-size:14px;line-height:1.45;font-weight:500;border:0;border-bottom:1px solid transparent;padding:2px 0;background:none;color:#626262;cursor:pointer;text-align:left}
+.research-topics button[aria-pressed="true"]{font-weight:700;color:var(--red);border-bottom-color:var(--red)}
+.research-topics button:hover{color:var(--red)}
+.memory-question{font-size:14px;line-height:1.55;color:#353535;margin:0;min-height:4.6em}
+@media(max-width:900px){.memory-status,.memory-question{min-height:0}.memory-status{margin-bottom:8px}.research-topics{gap:6px 16px}.memory-question{margin-bottom:7px}}
 </style>
 </head>
 <body>
@@ -304,31 +317,30 @@ body{font-size:16px;line-height:1.65;color:var(--ink);-webkit-font-smoothing:aut
           <h3>Research interests</h3>
           <button type="button" class="demo-toggle" id="demo-toggle" aria-label="Pause conceptual animation">Pause</button>
         </div>
-        <p class="research-question">How can robots maintain an understanding of a changing 3D scene and its interaction history, then adapt and reuse learned skills?</p>
+        <p class="research-question">How can a robot remember what may matter to a future task, before it knows what that task will be?</p>
         <figure class="research-figure">
           <div class="research-stage">
             <div class="scene" id="research-scene">
-              <canvas id="robot-canvas" width="760" height="350" role="img" aria-label="A continuous illustration of a mobile robot observing a cup, retaining its location through occlusion, replanning around a barrier, moving it to a tray, and recording the changed position.">Conceptual mobile manipulation illustration.</canvas>
+              <canvas id="robot-canvas" width="760" height="350" role="img" aria-label="A mobile robot places an apple, performs a separate book-moving task, then receives an unexpected request to fetch the apple. It retrieves the remembered location, navigates back, and grasps the apple.">Conceptual mobile manipulation illustration.</canvas>
             </div>
-            <div class="memory-view" aria-label="Simulated scene and interaction memory">
-              <h4>Robot's scene memory</h4>
-              <dl>
-                <dt>Object</dt><dd>Cup</dd>
-                <dt>Observation</dt><dd id="mem-observation">Visible</dd>
-                <dt>Last known location</dt><dd id="mem-location">Table</dd>
-                <dt>Interaction</dt><dd id="mem-interaction">Not yet moved</dd>
-              </dl>
-              <div class="mem-status" id="mem-status">Tracking the object</div>
-              <ol class="history" aria-label="Interaction history">
-                <li>Observe</li><li>Occlusion</li><li>Replan</li><li>Move</li><li>Update</li>
-              </ol>
+            <div class="memory-view" aria-label="Current task and research questions">
+              <div class="task-caption">Current instruction</div>
+              <h4 id="mem-task">"Put the apple on the table."</h4>
+              <p class="memory-status" id="mem-status">Apple on the right-hand table</p>
+              <div class="research-topics" aria-label="Explore research interests">
+                <button type="button" data-research-time="2.8" aria-pressed="true">3D representation</button>
+                <button type="button" data-research-time="10.4" aria-pressed="false">Memory formation</button>
+                <button type="button" data-research-time="15.4" aria-pressed="false">Memory retrieval</button>
+                <button type="button" data-research-time="22.6" aria-pressed="false">Long-horizon manipulation</button>
+              </div>
+              <p id="mem-question" class="memory-question">How should a robot represent objects and spatial relationships in a changing scene?</p>
             </div>
           </div>
           <div class="demo-controls">
             <input type="range" id="demo-time" min="0" max="28" step=".05" value="0" aria-label="Explore the animation timeline">
             <output id="demo-clock" for="demo-time">0 / 28 s</output>
           </div>
-          <figcaption class="demo-caption">A single task connects <a href="#r4det">3D perception</a>, <a href="#3dvla">persistent scene representations</a>, <a href="#mapf">planning</a> and <a href="#bc">learned manipulation</a>. The robot must preserve information through occlusion and update it after moving an object, so a later task can use the new state. Conceptual illustration.</figcaption>
+          <figcaption class="demo-caption">Conceptual illustration of open-ended memory. Select a research topic or drag the timeline.</figcaption>
         </figure>
       </div>
     </section>
@@ -508,7 +520,7 @@ body{font-size:16px;line-height:1.65;color:var(--ink);-webkit-font-smoothing:aut
 </div>
 <script>
   // A conceptual, dependency-free 3D illustration of a long-horizon manipulation problem.
-  // Stages are deliberately causal: observation -> occlusion -> replan -> execution.
+  // Future instructions are not supplied when the apple is first stored.
   (() => {
     const canvas=document.getElementById('robot-canvas');
     const scene=document.getElementById('research-scene');
@@ -518,19 +530,25 @@ body{font-size:16px;line-height:1.65;color:var(--ink);-webkit-font-smoothing:aut
     const W=760,H=350;
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
     const duration=28, timeline=document.getElementById('demo-time'), clock=document.getElementById('demo-clock');
-    const history=Array.from(document.querySelectorAll('.history li'));
-    let active='perception',playing=!reduce.matches,visible=true,elapsed=0,last=0,frame=0,memoryKey='';
+    const topics=Array.from(document.querySelectorAll('[data-research-time]'));
+    let playing=!reduce.matches,visible=true,elapsed=0,last=0,frame=0,memoryKey='';
+    const research=[
+      ['3D representation','How should a robot represent objects and spatial relationships in a changing scene?'],
+      ['Memory formation','What should it retain when the next task is unknown?'],
+      ['Memory retrieval','Given a new instruction, how can it retrieve a relevant memory and locate the object?'],
+      ['Long-horizon manipulation','How can recalled geometry guide navigation, re-observation and reusable manipulation skills?']
+    ];
     function memory(t){
-      const entry=t<4.8?['Visible','Table','Not yet moved','Tracking the object',0]:
-        t<9.6?['Occluded','Table (remembered)','Not yet moved','Retain last observation',1]:
-        t<15?['Reacquiring','Table (remembered)','Not yet moved','Plan around the obstruction',2]:
-        t<16.7?['Visible','Table','Reaching for cup','Execute a learned skill',3]:t<23?['Visible','In gripper','Grasp and transfer','Track change during action',3]:
-        ['Visible','Tray','Moved: table to tray','New state available for the next task',4];
-      const key=entry.join('|');
-      if(key!==memoryKey){memoryKey=key;['mem-observation','mem-location','mem-interaction','mem-status'].forEach((id,i)=>document.getElementById(id).textContent=entry[i]);history.forEach((el,i)=>{el.classList.toggle('done',i<entry[4]);el.classList.toggle('current',i===entry[4])})}
+      const idx=t<4.1?0:t<14.2?1:t<20.2?2:3;
+      const task=t<4.1?'"Put the apple on the table."':t<14.2?'"Move the book."':'"Bring me the apple."';
+      const status=t<2.7?'Placing the apple':t<4.1?'Stored: apple on the right-hand table':t<14.2?'Future tasks unknown. Retain object, place and interaction.':t<16?'Recall: apple, right-hand table':t<20.2?'Navigate toward the remembered region':t<23.0?'Re-observe the apple and refine its pose':t<23.45?'Close gripper on the apple':t<25?'Lift the apple':'Carry the apple back';
+      const key=[idx,task,status].join('|');
+      if(key!==memoryKey){memoryKey=key;document.getElementById('mem-task').textContent=task;document.getElementById('mem-status').textContent=status;document.getElementById('mem-question').textContent=research[idx][1];topics.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)))}
       timeline.value=t;clock.value=Math.floor(t)+' / '+duration+' s';
     }
-    timeline.addEventListener('input',()=>{elapsed=+timeline.value;playing=false;last=0;updateToggle();render()});
+    function seek(t){elapsed=t;playing=false;last=0;updateToggle();render()}
+    topics.forEach(b=>b.addEventListener('click',()=>seek(+b.dataset.researchTime)));
+    timeline.addEventListener('input',()=>seek(+timeline.value));
     function scaleCanvas(){const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);render()}
     window.addEventListener('resize',scaleCanvas);
     function updateToggle(){toggle.textContent=playing?'Pause':'Play';toggle.setAttribute('aria-label',playing?'Pause conceptual animation':'Play conceptual animation');if(playing&&visible&&!frame)frame=requestAnimationFrame(loop)}
@@ -580,26 +598,36 @@ body{font-size:16px;line-height:1.65;color:var(--ink);-webkit-font-smoothing:aut
       worldPoly([[3.05,.01,.40],[4.58,.01,.40],[4.58,.01,1.12],[3.05,.01,1.12]],'#e2e8ed','#c4ccd3',.9);
       line([3.815,.02,.42],[3.815,.02,1.10],'#c4ccd3',1);line([3.07,.02,.76],[4.56,.02,.76],'#c4ccd3',1);
     }
-    function furniture(oy){
-      const cloth=['#dfe3e6','#cfd5d9','#c4cbd1'];
+    function furniture(){
+      const cloth=['#e1e3e5','#d1d4d7','#c4c7ca'],wood=['#d8dadd','#bfc2c5','#aeb2b6'];
       box(.40,.43,.06,1.9,.9,.34,cloth);
       box(.40,.37,.39,1.9,.20,.52,cloth);
       box(.30,.42,.34,.23,.92,.29,cloth);
       box(2.22,.42,.34,.23,.92,.29,cloth);
       box(.55,.62,.4,.76,.61,.09,['#edf0f2','#dfe2e5','#d5dbe0']);
       box(1.35,.62,.4,.76,.61,.09,['#edf0f2','#dfe2e5','#d5dbe0']);
-      const wood=['#d8dce0','#b7bec5','#aeb6be'];
-      [[4.48,2.0],[5.47,2.0],[4.48,2.84],[5.47,2.84]].forEach(([x,y])=>box(x,y,.02,.095,.095,.85,wood));
-      box(4.4,1.9,.83,1.24,1.12,.105,['#e6e9ec','#c8cdd2','#bfc5ca']);
-      box(5.15,2.51,.935,.30,.24,.075,['#d4dce3','#9baab8','#899cab']);
-      // Mobile barrier crosses the line of sight, then remains in the workspace.
-      box(2.92,oy,.02,.40,.61,1.48,['#c7cdd2','#aab3ba','#989fa8']);
-      box(2.86,oy-.06,.02,.52,.73,.07,['#adb6bd','#8a959f','#808b95']);
+      function table(x,y,w,d){
+        [[x+.08,y+.08],[x+w-.15,y+.08],[x+.08,y+d-.15],[x+w-.15,y+d-.15]].forEach(([a,b])=>box(a,b,.02,.095,.095,.85,wood));
+        box(x,y,.83,w,d,.105,['#e8e9ea','#c8cbd0','#bfc2c6']);
+      }
+      table(4.4,1.9,1.24,1.12);
+      table(1.34,1.66,1.08,.96);
+      // A fixed partition separates the two work areas.
+      box(2.92,1.47,.02,.40,1.08,1.35,['#d4d6d8','#b8bbbe','#a3a7aa']);
+      box(2.86,1.41,.02,.52,1.2,.07,['#bdc0c3','#9da1a5','#888d91']);
     }
-    function drawCup(x,y,z,muted){
-      const c=muted?['#c8cbd0','#b9bec2','#c4c8cc']:['#b74646','#8c1515','#a93434'];
-      tube([x,y,z],[x,y,z+.23],.12,c,12);
-      tube([x,y,z+.223],[x,y,z+.229],.085,['#f0e8e8','#cdafaf','#cdafaf'],12);
+    function drawApple(x,y,z){
+      // Surface mesh, not a screen-space sprite. It shares the depth ordering
+      // of the fingers, the arm and furniture.
+      const rings=[[.04,.006],[.116,.025],[.166,.088],[.18,.155],[.174,.218],[.135,.273],[.065,.294],[.025,.278]],N=20;
+      const shades=['#b73737','#c34444','#c94a4a','#bc3535','#a92525','#941f20'];
+      const point=(r,i)=>{const a=2*Math.PI*i/N;return[x+r[0]*Math.cos(a),y+r[0]*Math.sin(a),z+r[1]+.007*Math.cos(a*5)]};
+      for(let j=0;j<rings.length-1;j++)for(let i=0;i<N;i++){
+        const k=(i+1)%N,light=Math.round((1+Math.cos((i+.5)*2*Math.PI/N-.7))*2.5);
+        face([point(rings[j],i),point(rings[j+1],i),point(rings[j+1],k),point(rings[j],k)],shades[light],null,0);
+      }
+      tube([x,y,z+.278],[x+.015,y-.012,z+.356],.014,['#55504a','#55504a','#55504a'],8);
+      face([[x+.012,y-.008,z+.338],[x+.105,y-.045,z+.365],[x+.14,y-.01,z+.347],[x+.045,y+.017,z+.329]],'#537552','#435f40',.5);
     }
     function shadow(x,y){const p=project([x,y,.015]);ctx.fillStyle='rgba(65,77,90,.09)';ctx.beginPath();ctx.ellipse(p[0],p[1],43,16,0,0,Math.PI*2);ctx.fill();}
     function boxesOverlay(center,color='#8c1515',width=1.5){
@@ -618,71 +646,83 @@ body{font-size:16px;line-height:1.65;color:var(--ink);-webkit-font-smoothing:aut
     function render(){
       ctx.clearRect(0,0,W,H);faces.length=0;floor();
       const t=Math.min(duration,elapsed);memory(t);
-      const phase=t<4.8?'perception':t<9.6?'representation':t<15?'planning':'learning';
-      active=phase;
-      const occluderY=mix(.90,2.24,smooth((t-4.8)/1.4));
-      let x=mix(1.1,1.58,smooth(t/3.8)),y=2.69;
-      if(t>=9.6){
-        y=mix(2.69,3.60,smooth((t-9.6)/1.2));
-        x=mix(1.58,3.94,smooth((t-10.8)/2.6));
-        if(t>=13.4)y=mix(3.60,2.69,smooth((t-13.4)/1.35));
+      const S=(a,b)=>smooth((t-a)/(b-a));
+      const home=[3.94,2.69],other=[.94,2.69];
+      let x=home[0],y=home[1];
+      if(t>=4.1&&t<14.2){
+        y=t<5.4?mix(home[1],3.57,S(4.1,5.4)):t<7.8?3.57:mix(3.57,other[1],S(7.8,8.8));
+        x=mix(home[0],other[0],S(5.4,7.8));
+      }else if(t>=14.2&&t<20.2){
+        y=t<16.5?other[1]:t<17.4?mix(other[1],3.57,S(16.5,17.4)):t<19.4?3.57:mix(3.57,home[1],S(19.4,20.2));
+        x=mix(other[0],home[0],S(17.4,19.4));
+      }else if(t>=25.2)y=mix(home[1],3.62,S(25.2,28));
+      const apple=[4.73,2.26,.94+.36*(1-S(0,2.6))];
+      const book=[mix(1.68,2.11,S(10.15,11.35)),mix(1.93,2.25,S(10.15,11.35)),.94+.19*S(9.7,10.15)*(1-S(11.35,12.1))];
+      const graspRetrieved=t>=23.45;
+      if(graspRetrieved){apple[2]=.94+.32*S(23.45,24.9);apple[1]+=y-home[1]}
+      // Grasp geometry: the palm is behind the fruit. Its two fingers sit on
+      // opposite sides of the apple, with inner-face clearance equal to its
+      // radius. Close after reaching, lift only once the jaws have closed.
+      const open=.265,appleClosed=.205,bookClosed=.135;
+      let target=[x+.54,y-.08,1.02],grip=open;
+      if(t<4.1){
+        const q=1-S(3.2,4.1);
+        target=[mix(target[0],apple[0]-.29,q),mix(target[1],apple[1],q),mix(target[2],apple[2]+.155,q)];
+        grip=mix(appleClosed,open,S(2.6,3.2));
+      }else if(t>=8.8&&t<13.8){
+        const q=S(8.8,9.4)*(1-S(12.5,13.5));
+        target=[mix(target[0],book[0]-.25,q),mix(target[1],book[1],q),mix(target[2],book[2]+.035,q)];
+        grip=mix(open,bookClosed,S(9.4,9.7)*(1-S(12.1,12.45)));
+      }else if(t>=20.2){
+        const q=S(20.6,23.0);
+        target=[mix(target[0],apple[0]-.29,q),mix(target[1],apple[1],q),mix(target[2],apple[2]+.155,q)];
+        grip=mix(open,appleClosed,S(23.0,23.45));
       }
-      const reach=smooth((t-15)/1.25),raise=smooth((t-16.7)/1.1),carry=smooth((t-18)/3),lower=smooth((t-21)/1.6),retreat=smooth((t-23)/1.5);
-      const lift=raise*(1-lower);
-      const transferX=mix(4.73,5.30,carry),transferY=mix(2.26,2.63,carry);
-      const cupZ=.94+.38*lift+.075*carry;
-      const mast=[x-.12,y,1.38],shoulder=[x+.02,y,1.22],elbow=[x+.37,y-.08,1.0+reach*.26+.12*lift];
-      const gripper=[mix(mix(x+.55,transferX-.07,reach),x+.55,retreat),mix(mix(y-.08,transferY,reach),y-.08,retreat),mix(mix(.90,cupZ+.125,reach),1.02,retreat)];
-      const cup=[transferX,transferY,cupZ];
+      const mast=[x-.12,y,1.38],shoulder=[x+.02,y,1.22],elbow=[mix(shoulder[0],target[0],.53),mix(shoulder[1],target[1],.53),Math.max(1.0,target[2]+.1)];
       shadow(x,y);
-      if(active==='planning'){
-        pathArrow([1.58,2.69,.035],[1.58,3.60,.035],'#a22a2a');
-        pathArrow([1.58,3.60,.035],[3.94,3.60,.035],'#a22a2a');
-        pathArrow([3.94,3.60,.035],[3.94,2.69,.035],'#a22a2a');
+      if(t>=14.2&&t<20.2){
+        pathArrow([.94,2.69,.02],[.94,3.57,.02],'#8c1515');
+        pathArrow([.94,3.57,.02],[3.94,3.57,.02],'#8c1515');
+        pathArrow([3.94,3.57,.02],[3.94,2.69,.02],'#8c1515');
       }
-      furniture(occluderY);
-      // Wheeled base, tiny drive wheels, slim lift and articulated arm.
+      furniture();
+      faces.sort((a,b)=>a.d-b.d);faces.forEach(f=>worldPoly(f.v,f.c,f.stroke,f.width));faces.length=0;
+      box(book[0]-.14,book[1]-.11,book[2],.28,.22,.06,['#8796a5','#607488','#57697a']);
+      // Wheeled mobile manipulator.
       tube([x,y,.08],[x,y,.22],.43,['#d8dadd','#51575e','#626970'],20);
       tube([x,y,.22],[x,y,.36],.405,['#f7f8f9','#dfe2e4','#e9eaec'],20);
       tube([x,y,.352],[x,y,.39],.385,['#d5d7da','#8c1515','#a32d2d'],20);
       box(x-.23,y-.19,.39,.39,.38,.13,['#f7f8f9','#dadddf','#c9cdd0']);
-      tube([x-.12,y,.48],[x-.12,y,1.38],.09,['#eef0f2','#bbc0c5','#cdd0d4'],14);
+      tube([x-.12,y,.48],mast,.09,['#eef0f2','#bbc0c5','#cdd0d4'],14);
       box(x-.26,y-.17,1.33,.36,.31,.13,['#f2f4f5','#5e676e','#727a81']);
       box(x+.10,y-.105,1.355,.025,.15,.057,['#26343b','#27353b','#26343b']);
       tube([x-.12,y,1.22],shoulder,.08,['#a33b3b','#943030','#8c1515'],12);
       tube(shoulder,elbow,.09,['#eef0f2','#c6cbd0','#d8dce1'],14);
       tube([elbow[0],elbow[1],elbow[2]-.035],[elbow[0],elbow[1],elbow[2]+.035],.115,['#a33b3b','#8c1515','#b05a5a'],14);
-      tube(elbow,gripper,.071,['#f1f3f5','#bfc5ca','#d5dbe0'],12);
-      box(gripper[0]-.045,gripper[1]-.095,gripper[2]-.057,.16,.19,.11,['#818a92','#58616a','#69737c']);
-      const fingerGap=mix(mix(.14,.075,smooth((t-16.1)/.6)),.14,smooth((t-22.6)/.5));
-      [-1,1].forEach(i=>box(gripper[0]+.06,gripper[1]+i*fingerGap-.025,gripper[2]-.065,.12,.05,.095,['#949ba2','#5c656e','#6c767e']));
-
+      tube(elbow,target,.071,['#f1f3f5','#bfc5ca','#d5dbe0'],12);
+      // Parallel-jaw end effector: palm stays outside the object; the jaws
+      // translate laterally rather than shrinking into the object.
+      box(target[0]-.075,target[1]-grip-.025,target[2]-.048,.12,2*grip+.05,.096,['#9da2a7','#596168','#697177']);
+      [-1,1].forEach(i=>{
+        box(target[0]+.04,target[1]+i*grip-.023,target[2]-.048,.37,.046,.096,['#a1a6aa','#62676c','#777d82']);
+        box(target[0]+.35,target[1]+i*grip-.023,target[2]-.052,.065,.046,.104,['#737980','#52585e','#63696e']);
+      });
+      drawApple(...apple);
       faces.sort((a,b)=>a.d-b.d);faces.forEach(f=>worldPoly(f.v,f.c,f.stroke,f.width));
-      faces.length=0;drawCup(...cup,active==='representation');
-      faces.sort((a,b)=>a.d-b.d);faces.forEach(f=>worldPoly(f.v,f.c,f.stroke,f.width));
-      if(active==='perception'){
-        const a=[x+.11,y,1.39];
-        worldPoly([a,[4.42,1.99,1.05],[4.98,2.65,1.05]],'rgba(140,21,21,.045)',null);
-        [ [4.42,1.99,1.05],[4.73,2.26,1.17],[4.98,2.65,1.05] ].forEach(b=>line(a,b,'#b46565',1,[5,4]));
-        boxesOverlay(cup);note('Observed object',cup,-5,-33,'#8c1515');
-      }
-      if(active==='representation'){
-        const a=[x+.11,y,1.39],b=[2.91,2.39,1.25];
-        line(a,b,'#8c1515',1.5,[5,4]);
-        boxesOverlay(cup);note('Remembered pose',cup,4,-36,'#8c1515');
-        note('Occluder',[2.95,occluderY,1.45],-50,-12,'#666');
-      }
-      if(active==='planning'){boxesOverlay(cup);note('Revisit target',cup,-4,-33,'#8c1515')}
-      if(active==='learning'){
-        line(shoulder,elbow,'#8c1515',1.5,[4,3]);line(elbow,gripper,'#8c1515',1.5,[4,3]);
-        if(t>16.6){
-          const previous=[4.73,2.26,.94];
-          boxesOverlay(previous,'#949494',1);
-          if(carry>.06)pathArrow([4.73,2.26,1.07],[transferX,transferY,cupZ+.1],'#8c1515');
-          note('Previous pose',previous,-96,24,'#646464');
-          boxesOverlay(cup);note(t>=23?'Updated pose':'Tracked pose',cup,17,-32,'#8c1515');
-          if(t>=23)note('Next task uses this pose',cup,20,31,'#8c1515');
-        }else note('Reach & grasp',cup,8,-26,'#8c1515');
+      if(t<4.1){
+        line([x+.11,y,1.39],[apple[0],apple[1],apple[2]+.18],'#a74a4a',1,[4,4]);
+        boxesOverlay(apple);note(t<2.7?'Place apple':'Apple on table',apple,8,-32,'#8c1515');
+      }else if(t<14.2){
+        boxesOverlay([4.73,2.26,.94],'#8c1515',1.1);note('Stored memory',apple,7,-33,'#8c1515');
+        if(t>=8.8)note('Move book',book,-46,-32,'#556b80');
+      }else if(t<20.2){
+        // Broad spatial region, not an exact remembered grasp pose.
+        worldPoly([[4.42,1.73,.96],[5.34,1.73,.96],[5.34,2.91,.96],[4.42,2.91,.96]],'rgba(140,21,21,.065)','#b16b6b',.85);
+        boxesOverlay([4.73,2.26,.94],'#8c1515',1);
+        note('Recalled region',apple,13,-34,'#8c1515');
+      }else{
+        boxesOverlay(apple);note(t<23.45?'Refine grasp pose':'Apple retrieved',apple,12,-34,'#8c1515');
+        if(t<23.45)line([x+.11,y,1.39],[apple[0],apple[1],apple[2]+.18],'#a74a4a',1,[4,4]);
       }
     }
     function loop(now){
