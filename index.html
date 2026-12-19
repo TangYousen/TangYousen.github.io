@@ -190,6 +190,72 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
  .memory-view h4{font-size:13px;margin:0}.memory-view dl{font-size:12px}
 }
 @media(max-width:460px){.memory-view dl{grid-template-columns:auto 1fr;gap:3px 9px}.history{font-size:11px}.demo-caption{font-size:12.5px}}
+
+/* Academic typography and CV-style experience layout. */
+:root{--bg:#fff;--ink:#202124;--muted:#51555a;--line:#dfe1e4;--sidebar:232px;--font:Arial,Helvetica,sans-serif;color-scheme:only light}
+html,body,.layout,main,.side{background-color:#ffffff}
+body{font-size:16px;line-height:1.65;color:var(--ink);-webkit-font-smoothing:auto}
+.layout{width:min(1430px,calc(100% - 80px));gap:40px}
+.portrait{width:190px;background:#f3f4f5;border-radius:2px}
+.side h1{font-size:30px;letter-spacing:-.85px;font-weight:700;margin-top:17px}
+.cn{font-size:15px;color:#54585d}
+.side .role,.side .current{font-size:14px;line-height:1.5;color:#42464b}
+.side .school{font-size:16px}
+.links{font-size:14px;gap:15px;margin-bottom:25px}
+.toc a{font-size:16px;min-height:39px;color:#555}
+.toc a.active{color:var(--red)}
+.hello,h2.section-title{font-size:27px;letter-spacing:-.4px;color:var(--red);font-weight:700;margin-bottom:18px}
+.intro{font-size:17px;line-height:1.72}
+.research-head h3{font-size:19px;font-weight:700}
+.research-question{font-size:16px;color:#34373b}
+.memory-view h4{font-size:16px}.memory-view dl{font-size:14px;line-height:1.55}
+.memory-view .mem-status{font-size:14px}.history{font-size:13px}.demo-caption{font-size:14px;color:#4c5056}
+.demo-toggle,.demo-controls output{font-size:14px}
+.news-list li{font-size:16px;grid-template-columns:96px minmax(0,1fr);gap:9px}.news-list time{font-size:14px;color:#555}
+.pub h3{font-size:19px;line-height:1.35;font-weight:700}
+.authors{font-size:15px;color:#383b40}
+.venue,.venue.secondary,.venue-context{font-size:15px}
+.contrib{font-size:14px}.desc-body{font-size:16px;line-height:1.58;color:#34373b}.p-links a{font-size:15px}
+.chart-caption{font-size:14px}.chart-legend,.bar-pair,.chart-group{font-size:12px}.chart-preview{gap:5px}.chart-group{color:#34373b}
+.experience{grid-template-columns:76px minmax(0,1fr);gap:20px;padding:22px 0;align-items:start}
+.exp-logo{width:70px;height:70px;padding:4px;background:#fff}
+.exp-top h3{font-size:19px;font-weight:700;line-height:1.36}
+.exp-date{font-size:14px;color:#565b60;font-weight:400;white-space:nowrap}
+.exp-role{font-size:15px;line-height:1.5;color:#4e5257;margin:4px 0 10px}
+.exp-project{font-size:16px;color:#222;line-height:1.45;font-weight:700;margin:0 0 5px}
+.exp-highlights{font-size:16px;line-height:1.6;margin:0;padding:0 0 0 20px;color:#303337}
+.exp-highlights li{padding-left:1px;margin:0 0 6px}
+.exp-highlights li:last-child{margin-bottom:0}
+.exp-highlights li::marker{color:#666;font-size:.83em}
+.exp-highlights strong{font-weight:700;color:#202124}
+.exp-detail{font-size:14px;margin-top:9px}
+.awards li{font-size:16px}.awards .rank{font-size:14px}.awards .award-sub{font-size:14px}
+.personal h3{font-size:18px}.personal p{font-size:16px;color:#34373b}.personal .bird-role{font-size:15px}footer{font-size:13px}
+@media(min-width:1121px){.layout{--sidebar:232px}}
+@media(min-width:701px) and (max-width:1120px){.layout{width:calc(100% - 52px);gap:27px;--sidebar:200px}.portrait{width:167px}.side h1{font-size:26px}}
+@media(min-width:701px) and (max-width:870px){.layout{--sidebar:178px;width:calc(100% - 40px);gap:22px}.portrait{width:146px}.side h1{font-size:24px}.links{gap:9px;font-size:13px}.toc a{font-size:15px}.side .role,.side .current{font-size:13.5px}.experience{grid-template-columns:58px 1fr;gap:14px}.exp-logo{width:56px;height:56px}}
+@media(min-width:1121px){.pub{grid-template-columns:minmax(0,43%) minmax(0,1fr);min-height:clamp(190px,16vw,250px)}}
+@media(min-width:1001px) and (max-width:1120px){.pub{grid-template-columns:1fr;min-height:0;gap:14px}.media:not(.chart-preview){position:static;max-width:100%;height:auto;min-height:0}.media:not(.chart-preview) img{position:static;width:100%;height:auto;object-fit:contain}.chart-preview{max-width:600px}}
+@media(max-width:700px){.layout{width:calc(100% - 34px)}.portrait{width:96px}.side h1{font-size:24px;margin-top:0}.side .role,.side .current{font-size:13px}.side .school{font-size:14px}.links{font-size:13px;margin-bottom:0}.mobile-toc a{font-size:13px;min-height:32px}.hello,h2.section-title{font-size:25px}.intro{font-size:16px;line-height:1.65}.research-question{font-size:15px}.memory-view dl{font-size:13px}.history{font-size:12px}.demo-caption{font-size:13px}.news-list li{grid-template-columns:79px minmax(0,1fr);font-size:15px}.news-list time{font-size:13px}.pub h3{font-size:18px}.authors,.venue,.venue.secondary,.venue-context{font-size:14px}.desc-body{font-size:15px}.experience{grid-template-columns:50px minmax(0,1fr);gap:12px;padding:19px 0}.exp-logo{width:50px;height:50px}.exp-top h3{font-size:18px}.exp-date{font-size:13px}.exp-role{font-size:14px}.exp-project,.exp-highlights{font-size:15px}.exp-highlights{padding-left:17px}.awards li{font-size:15px}.awards .rank{font-size:13px}.personal p{font-size:15px}.personal .bird-role{font-size:14px}}
+@media(max-width:365px){.layout{width:calc(100% - 26px)}.exp-top h3{font-size:17px}.exp-highlights{font-size:14.5px}}
+
+/* Institution marks remain legible alongside multi-line CV entries. */
+@media(min-width:1121px){
+  .experience{grid-template-columns:108px minmax(0,1fr);column-gap:22px}
+  .exp-logo{width:102px;height:102px;padding:3px;margin-top:2px}
+}
+@media(min-width:871px) and (max-width:1120px){
+  .experience{grid-template-columns:86px minmax(0,1fr);column-gap:17px}
+  .exp-logo{width:82px;height:82px;padding:3px}
+}
+@media(min-width:701px) and (max-width:870px){
+  .experience{grid-template-columns:68px minmax(0,1fr);column-gap:13px}
+  .exp-logo{width:65px;height:65px}
+}
+@media(max-width:700px){
+  .experience{grid-template-columns:60px minmax(0,1fr);column-gap:12px}
+  .exp-logo{width:57px;height:57px;padding:2px}
+}
 </style>
 </head>
 <body>
@@ -288,7 +354,7 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
             <h3><a href="https://arxiv.org/abs/2603.11566" target="_blank" rel="noopener">R4Det: 4D Radar-Camera Fusion for High-Performance 3D Object Detection</a></h3>
             <p class="authors">Zhongyu Xia, <strong>Yousen Tang</strong>, Yongtao Wang, Zhifeng Wang, Weijun Qin</p>
             <div class="venue-line"><span class="venue">CVPR 2026 (accepted)</span><strong class="venue-context">First student author</strong></div>
-            <p class="desc-body">R4Det addresses sparse radar observations and geometric ambiguity in 3D detection through pose-free temporal fusion, metric-depth supervision, and instance-guided refinement. It achieves 47.29% 3D mAP on TJ4DRadSet (+5.47 pp) and 83.68% driving-corridor 3D mAP on View-of-Delft.</p>
+            <p class="desc-body">Pose-free temporal radar-camera fusion, metric-depth supervision and instance-guided refinement improve 3D detection under sparse observations. 47.29% 3D mAP on TJ4DRadSet (+5.47 pp) and 83.68% driving-corridor 3D mAP on View-of-Delft.</p>
             <div class="p-links"><a href="https://arxiv.org/abs/2603.11566" target="_blank" rel="noopener">[Paper]</a><a href="https://github.com/VDIGPKU/R4Det" target="_blank" rel="noopener">[Code]</a></div>
           </div>
         </article>
@@ -300,7 +366,7 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
             <h3><a href="https://arxiv.org/abs/2605.29416" target="_blank" rel="noopener">3DVLA: Enhancing Vision-Language-Action Models via 3D Spatial and Instance Understanding</a></h3>
             <p class="authors">Zhongyu Xia*, <strong>Yousen Tang*</strong>, Bingqing Wei, Yongtao Wang</p>
             <div class="venue-line"><span class="venue">CVPR 2027 (submitted)</span><strong class="venue-context">* Equal contribution</strong></div>
-            <p class="desc-body">3DVLA incorporates multi-view spatial and instance understanding into pretrained vision-language-action models. Coordinate-conditioned feature completion and uncertainty-guided geometric routing help recover occluded geometry, improving X-VLA success on RoboTwin 2.0 Hard from 39.0% to 48.2%.</p>
+            <p class="desc-body">Multi-view spatial fusion and occluded-feature completion integrate 3D context into pretrained VLAs. X-VLA success on RoboTwin 2.0 Hard improves from 39.0% to 48.2%.</p>
             <div class="p-links"><a href="https://arxiv.org/abs/2605.29416" target="_blank" rel="noopener">[Paper]</a></div>
           </div>
         </article>
@@ -319,7 +385,7 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
             <h3><a href="https://drive.google.com/file/d/1UDOGvSExyBLmu0uJn-H1f7htQVdslFEo/view?usp=sharing" target="_blank" rel="noopener">Why Does Behavioral Cloning Need Large Policies?</a></h3>
             <p class="authors"><strong>Yousen Tang</strong> <span class="contrib">(advisor: Jiayuan Mao)</span></p>
             <div class="venue-line"><span class="venue">Technical Report, November 2026</span></div>
-            <p class="desc-body">This report studies why behavioral cloning requires large networks even for simple manipulation. Changing demonstration behavior significantly narrows the policy-capacity gap: a model with roughly 1/16 as many parameters attains comparable late success. Controlled experiments identify gripper timing and limited action supervision as major factors in capacity requirements and generalization.</p>
+            <p class="desc-body">More consistent expert demonstrations enable a ResMLP with 1/16 as many parameters to achieve comparable OCBench success. Ablations identify gripper timing and limited expert-action coverage as key factors in policy-capacity requirements.</p>
             <div class="p-links"><a href="https://drive.google.com/file/d/1UDOGvSExyBLmu0uJn-H1f7htQVdslFEo/view?usp=sharing" target="_blank" rel="noopener">[Report]</a></div>
           </div>
         </article>
@@ -334,7 +400,12 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
           <div>
             <div class="exp-top"><h3>University of Pennsylvania</h3><span class="exp-date">Aug 2026 – Present</span></div>
             <p class="exp-role">Research Intern, LabOne / GRASP Lab (Advisor: Prof. Jiayuan Mao)</p>
-            <p class="exp-copy"><strong>Behavioral cloning and policy generalization.</strong> Identified grasp pauses and gripper-closure timing as key drivers of policy-capacity requirements. Developed trajectory augmentation that reduced the observed HT validation-loss increase by 95%.</p>
+            <h4 class="exp-project">Behavioral Cloning: Policy Capacity and Generalization</h4>
+            <ul class="exp-highlights">
+              <li>Investigated <strong>why behavioral cloning requires large policies</strong>, showing that more consistent expert demonstrations enabled a ResMLP with <strong>1/16 as many parameters</strong> to achieve comparable success on OCBench.</li>
+              <li>Designed controlled ablations of expert behaviors, identifying grasp pauses and gripper-closure timing as key drivers of the policy-capacity gap, while local path variations improved policies of both sizes.</li>
+              <li>Traced the late-training validation-loss increase to demonstration-specific overfitting under limited expert-action coverage; developed a trajectory augmentation strategy that reduced the HT loss increase by <strong>95%</strong>.</li>
+            </ul>
           </div>
         </article>
         <article class="experience">
@@ -342,7 +413,12 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
           <div>
             <div class="exp-top"><h3>Peking University</h3><span class="exp-date">Jan 2026 – May 2026</span></div>
             <p class="exp-role">Research Intern, VDIG Group (Advisor: Prof. Yongtao Wang)</p>
-            <p class="exp-copy"><strong>3D spatial and instance understanding for VLAs.</strong> Co-led 3DVLA and developed multi-view spatial fusion, global 3D instance matching, coordinate-conditioned feature completion and uncertainty-guided geometric routing.</p>
+            <h4 class="exp-project">3D Spatial and Instance Understanding for Vision-Language-Action Models</h4>
+            <ul class="exp-highlights">
+              <li>Co-led the development of 3DVLA, improving X-VLA success on RoboTwin 2.0 Hard from <strong>39.0% to 48.2%</strong> and π<sub>0.5</sub> success on LIBERO-Plus from <strong>84.2% to 86.0%</strong>.</li>
+              <li>Led the design of multi-view spatial fusion and global 3D instance matching, preserving object identity across camera views and encoding geometry relative to the robot&#x27;s end effector.</li>
+              <li>Led the development of a coordinate-conditioned self-supervised predictor for occluded-feature completion and uncertainty-guided geometric routing, integrating 3D context into pretrained VLA models without manual instance annotations.</li>
+            </ul>
           </div>
         </article>
         <article class="experience">
@@ -350,7 +426,12 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
           <div>
             <div class="exp-top"><h3>Peking University</h3><span class="exp-date">Jul 2025 – Nov 2025</span></div>
             <p class="exp-role">Research Intern, VDIG Group (Advisor: Prof. Yongtao Wang)</p>
-            <p class="exp-copy"><strong>4D radar-camera fusion.</strong> Designed the DGTF temporal fusion architecture, metric depth and ordinal ranking supervision, and instance-guided feature refinement for R4Det.</p>
+            <h4 class="exp-project">R4Det: 4D Radar-Camera Fusion for 3D Object Detection</h4>
+            <ul class="exp-highlights">
+              <li>Led the development of R4Det&#x27;s core technical components, contributing to <strong>47.29% 3D mAP</strong> (+5.47 pp) and <strong>54.07% BEV mAP</strong> (+6.91 pp) on TJ4DRadSet, and <strong>83.68%</strong> driving-corridor 3D mAP on View-of-Delft.</li>
+              <li>Designed DGTF, a pose-free BEV temporal-fusion architecture that decouples motion alignment from temporal feature updates through deformable convolutions and gated fusion.</li>
+              <li>Developed metric-depth and ordinal-ranking supervision, together with instance-guided feature refinement, to improve geometric accuracy and detect distant objects under sparse radar observations.</li>
+            </ul>
           </div>
         </article>
         <article class="experience">
@@ -358,7 +439,12 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
           <div>
             <div class="exp-top"><h3>ZhongAn Information Technology</h3><span class="exp-date">Jul 2025 – Sep 2025</span></div>
             <p class="exp-role">Algorithm Intern &amp; Project Lead</p>
-            <p class="exp-copy">Led development and deployment of a natural-language analytics agent for customer complaint data. Improved intent-classification accuracy from 92.3% to 96.1% while reducing inference overhead.</p>
+            <h4 class="exp-project">LLM-Powered Customer Complaint Analytics Agent</h4>
+            <ul class="exp-highlights">
+              <li>Led the development and deployment of an LLM-powered analytics agent for customer-complaint data, enabling business users to query complaint records in natural language and obtain multi-step analyses; adopted by <strong>hundreds of</strong> business and analytics users.</li>
+              <li>Designed task-specific agent workflows and model-routing strategies for intent classification, data retrieval, and multi-step analysis, improving intent-classification accuracy from <strong>92.3% to 96.1%</strong> while reducing inference costs.</li>
+              <li>Received the <strong>Outstanding Individual</strong> award and contributed to the team receiving the <strong>Excellent Team</strong> award.</li>
+            </ul>
           </div>
         </article>
         <article class="experience">
@@ -366,7 +452,11 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
           <div>
             <div class="exp-top"><h3>Tongji University</h3><span class="exp-date">Dec 2024 – Oct 2025</span></div>
             <p class="exp-role">Research Assistant (Advisor: Prof. Xingze Yu)</p>
-            <p class="exp-copy"><strong>EEG-driven robotic art co-creation.</strong> Led the integration of non-invasive EEG decoding, generative image synthesis, and robotic painting. Organized accessible co-creation sessions with participants with visual impairments and ALS.</p>
+            <h4 class="exp-project">EEG-Driven Robotic Art Co-Creation</h4>
+            <ul class="exp-highlights">
+              <li>Led the design and development of an end-to-end robotic painting system integrating non-invasive EEG decoding, generative image synthesis, and robotic-arm painting; coordinated a cross-disciplinary team spanning neuroscience, physics, architecture, and design.</li>
+              <li>Initiated and led month-long art co-creation sessions with people with visual impairments and ALS, enabling participants to express their creativity through EEG-driven image generation and robotic painting.</li>
+            </ul>
           </div>
         </article>
         <article class="experience" id="mapf">
@@ -374,7 +464,12 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
           <div>
             <div class="exp-top"><h3>Tongji University</h3><span class="exp-date">Dec 2023 – Jan 2025</span></div>
             <p class="exp-role">Research Project Lead (Advisor: Prof. Chunlong Yu)</p>
-            <p class="exp-copy"><strong>Multi-agent path planning for warehouse robots.</strong> Designed hierarchical conflict resolution for AGVs, evaluated CBS- and PIBT-based planners, and led integration and deployment in a logistics system.</p>
+            <h4 class="exp-project">Multi-Agent Coordination and Path Planning for Warehouse Robots</h4>
+            <ul class="exp-highlights">
+              <li>Led a team developing multi-agent planning for warehouse AGVs, taking the project from algorithm design and simulation through deployment in a logistics system.</li>
+              <li>Designed hierarchical conflict-resolution strategies across global, group, and local planning levels under task-priority and timing constraints.</li>
+              <li>Implemented and evaluated CBS- and PIBT-based planners, balancing path quality, computational cost, and system throughput.</li>
+            </ul>
             <details class="exp-detail">
               <summary>View planning simulation</summary>
               <img src="images/mapf.gif" alt="Multi-agent warehouse robot path planning simulation" loading="lazy" onerror="this.hidden=true">
@@ -402,13 +497,13 @@ footer{border-top:1px solid var(--line);color:#777;padding-top:15px;display:flex
         </a>
         <div>
           <h3>Meet Baibai (白白).</h3>
-          <p>My pet bird and toughest alignment problem yet.</p>
+          <p>My pet bird, Baibai.</p>
           <p class="bird-role">Full-time cage cleaner (铲屎官).</p>
         </div>
       </div>
     </section>
 
-    <footer><span>© 2026 Yousen Tang. Updated December 2026.</span><a href="#about">Back to top ↑</a></footer>
+    <footer><span>© 2026 Yousen Tang. Updated December 2026.</span><a href="#about">Back to top</a></footer>
   </main>
 </div>
 <script>
