@@ -1,317 +1,389 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-  <head>
-    <title>Tang Yousen - Personal Homepage</title>
-    <meta name="description" content="Tang Yousen is an undergraduate researcher in 3D Vision, Embodied AI and Vision-Language-Action models at Tongji University.">
-    <meta name="robots" content="index, follow">
-    <meta name="msvalidate.01" content="4B0876AB4E26FC2BF9CA0BDBE9F73D06" />
-    <link rel="canonical" href="https://tangyousen.github.io/">
-    <meta name="google-site-verification" content="5zCJWr-kbOzQXHy2I_jB9sPPTru2S6TJDm4tB0npMJU" />
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="author" content="Yousen Tang">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css">
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yousen Tang · Personal Homepage</title>
+<meta name="description" content="Yousen Tang (汤佑森), undergraduate researcher at Tongji University. Robot learning, 3D perception, and long-horizon manipulation.">
+<meta name="author" content="Yousen Tang">
+<meta name="robots" content="index, follow">
+<meta name="msvalidate.01" content="4B0876AB4E26FC2BF9CA0BDBE9F73D06">
+<meta name="google-site-verification" content="5zCJWr-kbOzQXHy2I_jB9sPPTru2S6TJDm4tB0npMJU">
+<link rel="canonical" href="https://tangyousen.github.io/">
+<link rel="icon" href="images/favicon/favicon.ico">
+<style>
+  :root{
+    --bg:#faf9f7; --paper:#fff; --text:#242423; --muted:#66636a; --red:#8c1515;
+    --red-dark:#6e1111; --red-wash:#f8eeee; --line:#e6e1df; --soft:#f1eeeb;
+    --radius:13px; --sidebar:228px; --gap:53px;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:26px}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+  a{color:var(--red);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  button{font:inherit}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+  [hidden]{display:none!important}
+  .skip{position:absolute;left:16px;top:-100px;background:var(--paper);padding:10px 16px;z-index:99}
+  .skip:focus{top:12px}
+  .layout{width:min(1200px,calc(100% - 84px));margin:0 auto;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);gap:var(--gap);padding:48px 0 50px;align-items:start}
+  .side{position:sticky;top:34px;max-height:calc(100vh - 58px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:transparent transparent;padding:2px 21px 16px 0;border-right:1px solid var(--line)}
+  .side:hover{scrollbar-color:#d7d1cd transparent}
+  .portrait{width:138px;aspect-ratio:1;background:var(--soft);border-radius:12px;overflow:hidden;position:relative;display:grid;place-items:center;border:1px solid var(--line)}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 45%;position:absolute}
+  .initials{font-weight:650;font-size:30px;color:var(--red)}
+  .side h1{font-size:25px;line-height:1.18;letter-spacing:-.9px;margin:18px 0 3px;font-weight:700}
+  .cn{color:var(--muted);letter-spacing:2px;font-size:13px;margin:0 0 9px}
+  .side .role{font-size:13px;line-height:1.5;margin:0 0 4px;color:var(--muted)}
+  .side .school{font-size:14px;font-weight:650;margin:0}
+  .side .current{font-size:12.7px;color:var(--muted);margin:6px 0 18px;line-height:1.45}
+  .links{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 23px}
+  .links a{font-size:12px;font-weight:600;color:var(--red-dark);padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper);line-height:1.3}
+  .links a:hover{background:var(--red-wash);border-color:#d9b7b7;text-decoration:none}
+  .toc{border-top:1px solid var(--line);padding-top:19px}
+  .toc-label{font-size:10.5px;font-weight:650;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin:0 0 9px 10px}
+  .toc a{display:flex;align-items:center;min-height:36px;border-left:2px solid transparent;padding:6px 10px;color:#77716e;font-size:13.5px;font-weight:500;border-radius:0 6px 6px 0;transition:background .18s,color .18s,border-color .18s}
+  .toc a:hover{color:var(--red);text-decoration:none;background:#f5f0ee}
+  .toc a.active{border-left-color:var(--red);background:var(--red-wash);color:var(--red-dark);font-weight:700}
+  .mobile-toc{display:none}
+  .side-note{font-size:11px;color:#8a827e;margin:22px 10px 0;line-height:1.5}
+  main{min-width:0}
+  section{scroll-margin-top:18px;margin:0 0 41px}
+  .hello{margin:0 0 14px;font-size:31px;line-height:1.25;letter-spacing:-.9px;font-weight:690}
+  .intro{font-size:15.3px;line-height:1.78;margin:0 0 10px;max-width:850px}
+  .intro strong{font-weight:660}
+  .affiliation-line{font-size:13.5px;color:var(--muted);margin:13px 0 0}
+  h2.section-title{font-size:21px;letter-spacing:-.35px;line-height:1.3;margin:0 0 17px;padding:0 0 11px;border-bottom:1px solid var(--line);position:relative;font-weight:680}
+  h2.section-title::after{content:"";position:absolute;bottom:-1px;left:0;width:36px;height:2px;background:var(--red)}
+  .research-map{margin-top:23px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:17px 18px 16px}
+  .research-map h3{font-size:13px;font-weight:700;margin:0;color:var(--red-dark)}
+  .research-map .map-intro{font-size:12.8px;color:var(--muted);margin:2px 0 14px}
+  .map-topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;position:relative}
+  .topic{position:relative;min-width:0;text-align:left;background:#fcfbfa;border:1px solid #ebe5e2;display:flex;flex-direction:column;gap:4px;padding:11px 9px 10px;border-radius:8px;min-height:112px;color:var(--text);transition:transform .18s,border-color .18s,background .18s}
+  .topic:hover{transform:translateY(-2px);border-color:#c5a09c;background:#fcf6f4;text-decoration:none}
+  .topic-icon{display:flex;align-items:center;justify-content:center;width:100%;height:30px;margin-bottom:2px;gap:2px;color:var(--red)}
+  .topic-icon svg{width:42px;height:31px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .topic .domain{font-size:11px;line-height:1.1;color:#827875;font-weight:550}
+  .topic strong{font-size:12.5px;color:var(--red-dark);line-height:1.28;letter-spacing:-.08px}
+  .topic .desc{font-size:10.7px;color:var(--muted);line-height:1.38}
+  .map-foot{font-size:11.8px;margin:11px 0 0;color:var(--muted)}
+  .news-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .news-list li{display:grid;grid-template-columns:89px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.55}
+  .news-list time{color:var(--muted);font-size:12.8px;font-variant-numeric:tabular-nums;padding-top:1px}
+  .news-list strong{color:var(--red);font-weight:650}
+  .pub-list{display:flex;flex-direction:column;gap:14px}
+  .pub{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px;display:grid;grid-template-columns:minmax(145px,25%) minmax(0,1fr);gap:17px;align-items:center;scroll-margin-top:24px;transition:border-color .2s,box-shadow .2s}
+  .pub:hover{border-color:#d5c4c0;box-shadow:0 5px 16px #39211e08}
+  .pub:target,.experience:target{outline:2px solid #b26363;outline-offset:3px}
+  .media{aspect-ratio:4/3;background:#f7f5f2;border:1px solid #ece7e3;border-radius:8px;display:grid;place-items:center;overflow:hidden;position:relative;min-width:0}
+  .media img{width:100%;height:100%;object-fit:contain}
+  .media .fallback{font-size:12px;color:var(--muted);padding:12px;text-align:center}
+  .pub .details{min-width:0}
+  .venue{display:inline-block;line-height:1.3;font-size:10.5px;font-weight:700;letter-spacing:.25px;text-transform:uppercase;color:var(--red-dark);background:#f7eaea;border:1px solid #ecd6d2;padding:4px 7px;border-radius:5px;margin-bottom:6px}
+  .venue.secondary{background:#f3f0eb;border-color:#e9e3dc;color:#696258}
+  .pub h3{margin:0 0 5px;font-size:15.6px;font-weight:680;line-height:1.4;letter-spacing:-.16px}
+  .pub h3 a{color:var(--text)}
+  .pub h3 a:hover{color:var(--red)}
+  .authors{margin:0 0 7px;color:#615d5a;font-size:12.1px;line-height:1.55}
+  .authors strong{color:var(--text);font-weight:710}
+  .desc-body{margin:0 0 8px;color:#55524f;font-size:13.4px;line-height:1.57}
+  .p-links{display:flex;gap:6px;flex-wrap:wrap}
+  .p-links a{font-size:11.8px;font-weight:650;color:var(--red);border:1px solid #e7d9d5;border-radius:5px;padding:3px 9px;background:#fff;white-space:nowrap}
+  .p-links a:hover{background:var(--red-wash);text-decoration:none}
+  .contrib{font-size:11px;color:var(--muted);margin:9px 0 0}
+  .chart-preview{align-content:center;justify-items:stretch;padding:11px 9px;gap:5px;aspect-ratio:4/3}
+  .chart-caption{font-size:10.4px;text-align:center;font-weight:650;color:#514440}
+  .chart-legend{display:flex;justify-content:center;gap:9px;font-size:8px;color:#6c6560}
+  .chart-legend span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:1px;background:#bcaaa4;margin-right:3px}
+  .chart-legend span:last-child::before{background:var(--red)}
+  .bar-pair{display:grid;grid-template-columns:45px 1fr 28px;align-items:center;gap:4px;font-size:8.3px;line-height:1.1}
+  .bar-track{height:9px;background:#ece6e2;border-radius:2px;overflow:hidden}
+  .bar{display:block;background:#bcaaa4;height:100%;border-radius:2px}
+  .bar.red{background:var(--red)}
+  .chart-group{font-size:9px;color:#655752;font-weight:600;margin:3px 0 0}
+  .experience-list{margin:0;display:flex;flex-direction:column;border-top:0}
+  .experience{position:relative;display:grid;grid-template-columns:35px 1fr;gap:12px;padding:17px 0;border-bottom:1px solid var(--line);scroll-margin-top:25px}
+  .experience:first-child{padding-top:0}
+  .experience:last-child{border-bottom:0;padding-bottom:0}
+  .exp-mark{width:32px;height:32px;border:1px solid #e7d8d4;border-radius:8px;background:var(--red-wash);font-size:10px;letter-spacing:-.2px;color:var(--red);font-weight:700;display:grid;place-items:center}
+  .exp-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .exp-top h3{margin:0;font-size:15px;font-weight:690;letter-spacing:-.06px;line-height:1.4}
+  .exp-date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .exp-role{font-size:12.5px;margin:3px 0 6px;color:#8a615b;font-weight:550;line-height:1.5}
+  .exp-role a{color:inherit}
+  .exp-copy{font-size:13.6px;color:#55524f;margin:0;line-height:1.65}
+  .exp-detail{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .exp-detail summary{cursor:pointer;color:var(--red);font-weight:550;display:list-item}
+  .exp-detail p{margin:6px 0 0}
+  .exp-detail img{max-width:320px;width:100%;height:auto;border:1px solid var(--line);border-radius:7px;margin-top:8px}
+  .awards{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+  .awards li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:14px}
+  .awards .rank{font-size:12px;color:var(--red-dark);font-weight:650;white-space:nowrap}
+  .personal{display:grid;grid-template-columns:140px 1fr;align-items:center;gap:23px}
+  .bird-photo{border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;display:grid;place-items:center;background:var(--soft);color:var(--muted)}
+  .bird-photo img{width:100%;height:100%;object-fit:cover}
+  .personal h3{margin:0 0 5px;font-size:16px}
+  .personal p{margin:0;color:#615a56;font-size:14px;line-height:1.65}
+  footer{border-top:1px solid var(--line);color:#8a827e;font-size:12px;padding-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  footer a{font-size:12px}
+  @media(max-width:1000px){:root{--sidebar:197px;--gap:32px}.layout{width:calc(100% - 52px)}.side{padding-right:16px}.map-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topic{min-height:auto}.topic-icon{justify-content:flex-start}}
+  @media(max-width:680px){html{scroll-padding-top:57px}.layout{width:calc(100% - 34px);display:block;padding-top:24px}.side{position:static;max-height:none;overflow:visible;border:0;padding:0;margin:0 0 22px}.profile{display:grid;grid-template-columns:94px 1fr;column-gap:16px;align-items:center}.portrait{width:94px;grid-row:1 / span 4;border-radius:9px}.side h1{font-size:22px;margin:0 0 3px}.cn{margin:0 0 6px}.side .current{margin:0 0 3px}.side .links{grid-column:1/-1;margin:14px 0 0}.toc{position:sticky;top:0;display:flex;overflow-x:auto;gap:4px;background:var(--bg);z-index:5;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:16px}.toc-label,.side-note{display:none}.toc a{min-width:max-content;border-left:0;border-bottom:2px solid transparent;border-radius:4px;padding:5px 9px;font-size:12.3px;min-height:32px}.toc a.active{border-bottom-color:var(--red)}.hello{font-size:25px}.intro{font-size:14.7px}.pub{grid-template-columns:1fr;gap:12px;padding:12px}.media{aspect-ratio:16/9}.media img{object-fit:contain}.chart-preview{max-width:none;aspect-ratio:auto;min-height:140px;padding:10px 18px}.pub h3{font-size:15px}.news-list li{grid-template-columns:74px 1fr;gap:6px}.news-list time{font-size:11.8px}.personal{grid-template-columns:100px 1fr;gap:15px}.map-topics{gap:6px}.research-map{padding:14px 12px}.awards li{align-items:start}.exp-date{font-size:11.5px}section{margin-bottom:33px}}
+  @media(max-width:680px){.side .toc{display:none}.side{margin-bottom:0}.mobile-toc{display:flex;margin:16px 0 22px;top:0;position:sticky;z-index:10;scrollbar-width:none}.mobile-toc::-webkit-scrollbar{display:none}.mobile-toc a.active{background:var(--red-wash)}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  @media print{body{background:#fff;font-size:11pt}.layout{display:block;width:100%;padding:0}.side{position:static;border:0;max-height:none;margin-bottom:20px}.toc,.side-note,.skip,.research-map,footer a{display:none!important}.pub,.experience,.personal{break-inside:avoid}.links{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<div class="layout">
+  <aside class="side" aria-label="Profile and navigation">
+    <div class="profile">
+      <div class="portrait"><span class="initials" aria-hidden="true">YT</span><img src="images/个人照.jpg" alt="Yousen Tang" width="138" height="138" fetchpriority="high" onerror="this.hidden=true"></div>
+      <h1>Yousen Tang</h1>
+      <p class="cn" lang="zh-CN">汤佑森</p>
+      <p class="role">Undergraduate · Computer Science</p>
+      <p class="school">Tongji University</p>
+      <p class="current">Research Intern at Penn's LabOne</p>
+      <div class="links" aria-label="Academic links">
+        <a href="mailto:tangyousen@tongji.edu.cn">Email</a>
+        <a href="https://github.com/TangYousen" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://scholar.google.com/citations?user=cRdH5LgAAAAJ" target="_blank" rel="noopener">Scholar ↗</a>
+      </div>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-label">On this page</p>
+      <a href="#about" class="active" aria-current="location">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#awards">Awards</a>
+      <a href="#beyond">Beyond the Lab</a>
+    </nav>
+    <p class="side-note">Robot learning · 3D perception<br>Long-horizon manipulation</p>
+  </aside>
 
-  <body>
-  <div id="tsparticles"></div>
-    <table style="width:100%;max-width:1000px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <p class="name">
-                  <!-- <span id="typed-name"></span>-->
-                  <span id="typed-name">Yousen Tang</span>
-                </p>
-                <p>
-                  I am an undergraduate student in Computer Science at 
-                  <a href="https://en.tongji.edu.cn/" target="_blank">Tongji University</a> 
-                  (Class of 2027). I previously worked as a Research Assistant at 
-                  <a href="https://github.com/VDIGPKU" target="_blank">VDIG Group, Peking University</a>, 
-                  working with Prof. Yongtao Wang. I am currently a Research Intern at 
-                  <a href="https://thelabone.org/" target="_blank">LabOne</a>, 
-                  <a href="https://www.grasp.upenn.edu/" target="_blank">GRASP Lab</a>, 
-                  University of Pennsylvania, working with Prof. Jiayuan Mao.
-                </p>
-                <p>
-                  My research aims to advance <strong>Embodied AI and 3D Perception</strong>, focusing on multimodal fusion and equipping Vision-Language-Action models with physical and geometric reasoning capabilities.
-                </p>
-                <p>
-                  <a href="mailto:tangyousen@tongji.edu.cn">Email</a> &nbsp;/&nbsp;
-                  <!-- <a href="data/Tang Resume-EN.pdf">CV</a> &nbsp;/&nbsp; -->
-                  <a href="https://github.com/TangYousen">Github</a> &nbsp;/&nbsp;
-                  <a href="https://scholar.google.com/citations?user=cRdH5LgAAAAJ&hl=zh-CN&oi=ao" target="_blank">Google Scholar</a>
-                </p>
-              </td>
-              <td style="padding:2.5%;width:37%;max-width:37%">
-                <a href="images/个人照.jpg"><img style="width:100%;max-width:100%;object-fit: cover;" alt="profile photo" src="images/个人照.jpg" class="hoverZoomLink"></a>
-              </td>
-            </tr>
-          </tbody></table>
-          
-          <table style="width:100%; border:0px; border-spacing:0px; border-collapse:separate; margin-right:auto; margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>News</h2>
-                <ul>
-                  <li><strong>[Feb 2026]</strong> Our paper <em>"R4Det: 4D Radar-Camera Fusion..."</em> was accepted to <strong style="color: #cc0000;">CVPR 2026</strong>!</li>
-                </ul>
-              </td>
-            </tr>
-          </tbody></table>
-          
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>Publications & Research Experience</h2>
-              </td>
-            </tr>
-          </tbody></table>
+  <nav class="toc mobile-toc" aria-label="On this page (mobile)">
+      <a href="#about" class="active" aria-current="location">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#awards">Awards</a>
+      <a href="#beyond">Beyond the Lab</a>
+  </nav>
 
-          <table class="publications-table" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr class="project-row">
-              <td style="padding:16px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <img src='images/r4det.jpg' width=100%>
-                </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                <span class="papertitle">R4Det: 4D Radar-Camera Fusion for High-Performance 3D Object Detection</span>
-                <br>
-                <strong>Role</strong>: Student Lead Author & Core Contributor
-                <br>
-                Research Assistant, Peking University (VDIG Group)
-                <br>
-                <em>CVPR</em>, 2026
-                <br>
-                <a href="https://arxiv.org/abs/2603.11566" target="_blank">arXiv</a> 
-                /
-                <a href="https://github.com/VDIGPKU/R4Det" target="_blank">Code</a>
-                <p>
-                  Contributed to <strong>R4Det</strong>, a radar-camera fusion framework addressing the inherent sparsity of 4D radar and geometric contamination. Designed and implemented core components for depth-aware fusion, temporal alignment, and instance-guided refinement, achieving strong performance on TJ4DRadSet and VoD datasets.
-                </p>
-              </td>
-            </tr>
-            
-            <tr class="project-row">
-              <td style="padding:16px;width:20%;vertical-align:middle">
-                <div class="one">
-                  <img src='images/3dvla.png' width=100%>
-                </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                
-                <span class="papertitle">3DVLA: Enhancing Vision-Language-Action Models with 3D Understanding</span>
-                
-                <br>
-                <strong>Role</strong>: Student Lead Author & Core Contributor
-                <br>
-                Research Assistant, Peking University (VDIG Group)
-                <br>
-                <em>Feb 2026 - Present</em>
-                <br>
-                <a href="https://arxiv.org/abs/2605.29416" target="_blank">arXiv</a>
-                <p>
-                  Contributed to <strong>3DVLA</strong>, a plug-and-play framework that injects robust 3D scene understanding into pre-trained 2D VLA models without disrupting their language priors. Developed core modules for coordinate-driven self-supervision and uncertainty-guided routing to synthesize occluded geometries, improving manipulation performance on LIBERO-Plus and RoboTwin 2.0 benchmarks.
-                </p>
-              </td>
-            </tr>
+  <main id="main">
+    <section id="about" aria-labelledby="about-title">
+      <h2 class="hello" id="about-title">Hi, I'm Yousen.</h2>
+      <p class="intro">I am an undergraduate student in Computer Science at <a href="https://en.tongji.edu.cn/">Tongji University</a> (Class of 2027). I am currently a research intern at <a href="https://thelabone.org/">LabOne</a>, <a href="https://www.grasp.upenn.edu/">GRASP Lab</a>, University of Pennsylvania, working with Prof. <a href="https://jiayuanm.com/">Jiayuan Mao</a>. Previously, I worked with Prof. Yongtao Wang at <a href="https://github.com/VDIGPKU">VDIG Group</a>, Peking University.</p>
+      <p class="intro">My research interests lie in <strong>robot learning and 3D perception</strong>. I am particularly interested in how robots understand changing physical environments, learn adaptable manipulation skills, and use them to complete long-horizon tasks reliably.</p>
+      <div class="research-map" aria-label="Explore research interests">
+        <h3>Research interests</h3>
+        <div class="map-topics" style="margin-top:12px">
+          <a class="topic" href="#r4det">
+            <span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 44 34"><path d="M5 26 22 16 39 26 22 32zM22 16V4M5 26V14L22 4l17 10v12M5 14l17 10 17-10M22 24v8"/><circle cx="11" cy="11" r="1.5"/><circle cx="33" cy="7" r="1.5"/><circle cx="40" cy="18" r="1"/></svg></span>
+            <span class="domain">Perception</span><strong>Spatial sensing</strong><span class="desc">R4Det</span>
+          </a>
+          <a class="topic" href="#3dvla">
+            <span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 44 34"><path d="M5 19 16 13 27 19 16 25zM5 19v8l11 6 11-6v-8M16 25v8M31 5l8 6-8 6-8-6zM31 17v7M16 13l8-2"/><circle cx="36" cy="26" r="2"/></svg></span>
+            <span class="domain">Representation</span><strong>Geometry for action</strong><span class="desc">3DVLA</span>
+          </a>
+          <a class="topic" href="#bc">
+            <span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 44 34"><path d="M4 6v22h36M9 24c6-2 9-12 15-11s6 4 15-6M9 25c5-6 9-4 15-9s10-2 15-6" stroke-dasharray="3 2"/><path d="M9 24c6-2 9-12 15-11s6 4 15-6"/><circle cx="24" cy="13" r="2"/></svg></span>
+            <span class="domain">Learning</span><strong>Imitation policies</strong><span class="desc">Behavioral cloning</span>
+          </a>
+          <a class="topic" href="#mapf">
+            <span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 44 34"><path d="M4 3h36v28H4zM16 3v28M28 3v28M4 12h36M4 22h36" opacity=".45"/><path d="M10 7v18h24V15M22 26V7h12" stroke-width="2"/><circle cx="10" cy="7" r="2.6" fill="currentColor"/><circle cx="22" cy="26" r="2.6" fill="currentColor"/></svg></span>
+            <span class="domain">Planning</span><strong>Coordinated motion</strong><span class="desc">Multi-agent planning</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-            <tr class="project-row compact-row">
-              <td style="padding:16px;width:20%;vertical-align:middle">
-                <div class="one">
-                  <img class="compact-figure" src="images/zhongan.jpg" alt="ZhongAn Information Technology">
-                </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                
-                <span class="papertitle">Conversational Data Analysis System (Data Insight Agent)</span>
-                
-                <br>
-                R&D Intern, ZhongAn Information Technology
-                <br>
-                <em>Jul 2025 - Sep 2025</em>
-                <p>
-                Engineered an LLM-driven agentic workflow for automated data querying. Optimized model routing, improving intent classification accuracy by 3.8% while reducing inference overhead. Recognized with "Outstanding Individual" award.
-                </p>
-              </td>
-            </tr>
+    <section id="news" aria-labelledby="news-title">
+      <h2 class="section-title" id="news-title">News</h2>
+      <ul class="news-list">
+        <li><time datetime="2026-11">Nov 2026</time><span>Completed a technical report on <a href="#bc">why behavioral cloning needs large policies</a>.</span></li>
+        <li><time datetime="2026-08">Aug 2026</time><span>Joined <a href="https://thelabone.org/">LabOne</a> at the University of Pennsylvania as a research intern.</span></li>
+        <li><time datetime="2026-05">May 2026</time><span>Our work <a href="https://arxiv.org/abs/2605.29416">3DVLA</a> is available on arXiv.</span></li>
+        <li><time datetime="2026-02">Feb 2026</time><span><a href="https://arxiv.org/abs/2603.11566">R4Det</a> was accepted to <strong>CVPR 2026</strong>.</span></li>
+      </ul>
+    </section>
 
-            <tr class="project-row square-row">
-              <td style="padding:16px;width:20%;vertical-align:middle">
-                <div class="one">
-                  <img class="mapf-figure" src="images/mapf.gif" alt="MAPF project">
-                </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                
-                <span class="papertitle">Multi-Agent Path Planning (MAPF) in Dynamic Environments</span>
-                
-                <br>
-                SITP Project Lead, Tongji University
-                <br>
-                <em>Dec 2023 - Jan 2025</em>
-                <p>
-                Implemented A* for single-agent and Conflict-Based Search (CBS) for multi-agent coordination. Applied simulation algorithms based on PIBT for efficient AGV planning.
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-
-          <table style="width:100%; margin:0 auto; border:0; border-spacing:0; padding:16px;"><tbody>
-            <tr>
-              <td>
-                <h2>Education</h2>
-              </td>
-            </tr>
-          </tbody></table>
-          
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:16px;width:100%;vertical-align:middle">
-              <strong>Tongji University</strong>, Shanghai, China<br>
-              B.E. in Computer Science and Technology<br>
-              <em>Sep 2023 - Jun 2027 (Expected)</em><br>
-            </td>
-          </tr>
-          </tbody></table>
-
-          <table style="width:100%; margin:0 auto; border:0; border-spacing:0; padding:16px;"><tbody>
-            <tr>
-              <td>
-                <h2>Misc</h2>
-              </td>
-            </tr>
-          </tbody></table>
-          
-          <table class="misc-table">
-            <tbody>
-              <tr class="misc-row">
-                <td class="misc-image-cell">
-                  <img class="misc-image"
-                       src="images/baibai.jpg"
-                       alt="Baibai">
-                </td>
-          
-                <td class="misc-text-cell">
-                  <strong>Baibai (白白)</strong><br>
-                  <small>Literally “white-white” in Chinese.</small><br>
-                  Say hi to Baibai! My toughest alignment problem yet.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-         <div class="visitor-map">
-            <script
-              type="text/javascript"
-              id="mapmyvisitors"
-              src="https://mapmyvisitors.com/map.js?d=rPHF1Qb_u0FNBolsijceConLUhhe4AqgGIzJV1zHYcQ&cl=ffffff&w=280">
-            </script>
+    <section id="publications" aria-labelledby="pub-title">
+      <h2 class="section-title" id="pub-title">Publications &amp; Research Reports</h2>
+      <div class="pub-list">
+        <article class="pub" id="r4det">
+          <a class="media" href="https://arxiv.org/abs/2603.11566" target="_blank" rel="noopener" aria-label="Read R4Det paper">
+            <img src="images/r4det.jpg" alt="R4Det radar-camera fusion architecture" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="fallback" hidden>R4Det · Radar-camera fusion</span>
+          </a>
+          <div class="details">
+            <span class="venue">CVPR 2026</span>
+            <h3><a href="https://arxiv.org/abs/2603.11566" target="_blank" rel="noopener">R4Det: 4D Radar-Camera Fusion for High-Performance 3D Object Detection</a></h3>
+            <p class="authors">Zhongyu Xia, <strong>Yousen Tang</strong>, Yongtao Wang, Zhifeng Wang, Weijun Qin</p>
+            <p class="desc-body">Pose-free temporal fusion, metric depth supervision, and instance-guided refinement for 3D object detection with sparse 4D radar and cameras.</p>
+            <div class="p-links"><a href="https://arxiv.org/abs/2603.11566" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/VDIGPKU/R4Det" target="_blank" rel="noopener">Code ↗</a></div>
+            <p class="contrib">First student author</p>
           </div>
-          <p style="text-align:center; margin-top: 40px; color: #888; font-size: 14px;">
-            © 2026 Yousen Tang
-          </p>
-        </td>
-      </tr>
-    </tbody></table>
-    <script>
-    /*
-    const nameText = "Yousen Tang";  
-    const typedName = document.getElementById("typed-name");
-    const typingSpeed = 190; // 每个字固定间隔 ms
-  
-    let i = 0;
-  
-    function typeWriter() {
-      if (i < nameText.length) {
-        typedName.textContent += nameText.charAt(i);
-        i++;
-        setTimeout(typeWriter, typingSpeed); 
-      } else {
-        typedName.classList.add('finished'); // 打完字后移除光标
-      }
+        </article>
+        <article class="pub" id="3dvla">
+          <a class="media" href="https://arxiv.org/abs/2605.29416" target="_blank" rel="noopener" aria-label="Read 3DVLA paper">
+            <img src="images/3dvla.png" alt="3DVLA multi-view spatial and instance understanding" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="fallback" hidden>3DVLA · 3D understanding</span>
+          </a>
+          <div class="details">
+            <span class="venue secondary">Preprint · 2026</span>
+            <h3><a href="https://arxiv.org/abs/2605.29416" target="_blank" rel="noopener">3DVLA: Enhancing Vision-Language-Action Models via 3D Spatial and Instance Understanding</a></h3>
+            <p class="authors">Zhongyu Xia*, <strong>Yousen Tang*</strong>, Bingqing Wei, Yongtao Wang</p>
+            <p class="desc-body">Integrates spatial and instance-level 3D context into pretrained VLA models; improves X-VLA success on RoboTwin 2.0 Hard from 39.0% to 48.2%.</p>
+            <div class="p-links"><a href="https://arxiv.org/abs/2605.29416" target="_blank" rel="noopener">Paper ↗</a></div>
+            <p class="contrib">* Equal contribution (co-first authors)</p>
+          </div>
+        </article>
+        <article class="pub" id="bc">
+          <a class="media chart-preview" href="https://drive.google.com/file/d/1UDOGvSExyBLmu0uJn-H1f7htQVdslFEo/view?usp=sharing" target="_blank" rel="noopener" aria-label="Read Behavioral Cloning technical report">
+            <span class="chart-caption">Demonstrations &amp; policy capacity</span>
+            <span class="chart-legend"><span>1× params</span><span>16× params</span></span>
+            <span class="chart-group">Original expert</span>
+            <span class="bar-pair"><span>Small</span><span class="bar-track"><span class="bar" style="width:20%"></span></span><span>20%</span></span>
+            <span class="bar-pair"><span>Large</span><span class="bar-track"><span class="bar red" style="width:59.2%"></span></span><span>59.2%</span></span>
+            <span class="chart-group">Consistent expert</span>
+            <span class="bar-pair"><span>Small</span><span class="bar-track"><span class="bar" style="width:59.2%"></span></span><span>59.2%</span></span>
+            <span class="bar-pair"><span>Large</span><span class="bar-track"><span class="bar red" style="width:58%"></span></span><span>58%</span></span>
+          </a>
+          <div class="details">
+            <span class="venue secondary">Technical report · Nov 2026</span>
+            <h3><a href="https://drive.google.com/file/d/1UDOGvSExyBLmu0uJn-H1f7htQVdslFEo/view?usp=sharing" target="_blank" rel="noopener">Why Does Behavioral Cloning Need Large Policies?</a></h3>
+            <p class="authors"><strong>Yousen Tang</strong> · Advisor: Jiayuan Mao</p>
+            <p class="desc-body">Shows how expert demonstrations shape policy capacity and generalization. A policy with approximately 1/16 as many parameters matched the larger policy's late success rate on OCBench with more consistent demonstrations.</p>
+            <div class="p-links"><a href="https://drive.google.com/file/d/1UDOGvSExyBLmu0uJn-H1f7htQVdslFEo/view?usp=sharing" target="_blank" rel="noopener">Technical report ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-title">
+      <h2 class="section-title" id="exp-title">Experience</h2>
+      <div class="experience-list">
+        <article class="experience">
+          <div class="exp-mark" aria-hidden="true">Penn</div>
+          <div>
+            <div class="exp-top"><h3>University of Pennsylvania</h3><span class="exp-date">Aug 2026 – Present</span></div>
+            <p class="exp-role">Research Intern · LabOne / GRASP Lab · Advisor: Prof. Jiayuan Mao</p>
+            <p class="exp-copy"><strong>Behavioral cloning and policy generalization.</strong> Identified grasp pauses and gripper-closure timing as key drivers of policy-capacity requirements. Developed trajectory augmentation that reduced the observed HT validation-loss increase by 95%.</p>
+          </div>
+        </article>
+        <article class="experience">
+          <div class="exp-mark" aria-hidden="true">PKU</div>
+          <div>
+            <div class="exp-top"><h3>Peking University</h3><span class="exp-date">Jan 2026 – May 2026</span></div>
+            <p class="exp-role">Research Intern · VDIG Group · Advisor: Prof. Yongtao Wang</p>
+            <p class="exp-copy"><strong>3D spatial and instance understanding for VLAs.</strong> Co-led 3DVLA and developed multi-view spatial fusion, global 3D instance matching, coordinate-conditioned feature completion and uncertainty-guided geometric routing.</p>
+          </div>
+        </article>
+        <article class="experience">
+          <div class="exp-mark" aria-hidden="true">PKU</div>
+          <div>
+            <div class="exp-top"><h3>Peking University</h3><span class="exp-date">Jul 2025 – Nov 2025</span></div>
+            <p class="exp-role">Research Intern · VDIG Group · Advisor: Prof. Yongtao Wang</p>
+            <p class="exp-copy"><strong>4D radar-camera fusion.</strong> Designed the DGTF temporal fusion architecture, metric depth and ordinal ranking supervision, and instance-guided feature refinement for R4Det.</p>
+          </div>
+        </article>
+        <article class="experience">
+          <div class="exp-mark" aria-hidden="true">ZA</div>
+          <div>
+            <div class="exp-top"><h3>ZhongAn Information Technology</h3><span class="exp-date">Jul 2025 – Sep 2025</span></div>
+            <p class="exp-role">Algorithm Intern &amp; Project Lead</p>
+            <p class="exp-copy">Led development and deployment of a natural-language analytics agent for customer complaint data. Improved intent-classification accuracy from 92.3% to 96.1% while reducing inference overhead.</p>
+          </div>
+        </article>
+        <article class="experience">
+          <div class="exp-mark" aria-hidden="true">TJ</div>
+          <div>
+            <div class="exp-top"><h3>Tongji University</h3><span class="exp-date">Dec 2024 – Oct 2025</span></div>
+            <p class="exp-role">Research Assistant · Advisor: Prof. Xingze Yu</p>
+            <p class="exp-copy"><strong>EEG-driven robotic art co-creation.</strong> Led the integration of non-invasive EEG decoding, generative image synthesis, and robotic painting. Organized accessible co-creation sessions with participants with visual impairments and ALS.</p>
+          </div>
+        </article>
+        <article class="experience" id="mapf">
+          <div class="exp-mark" aria-hidden="true">TJ</div>
+          <div>
+            <div class="exp-top"><h3>Tongji University</h3><span class="exp-date">Dec 2023 – Jan 2025</span></div>
+            <p class="exp-role">Research Project Lead · Advisor: Prof. Chunlong Yu</p>
+            <p class="exp-copy"><strong>Multi-agent path planning for warehouse robots.</strong> Designed hierarchical conflict resolution for AGVs, evaluated CBS- and PIBT-based planners, and led integration and deployment in a logistics system.</p>
+            <details class="exp-detail">
+              <summary>View planning simulation</summary>
+              <img src="images/mapf.gif" alt="Multi-agent warehouse robot path planning simulation" loading="lazy" onerror="this.hidden=true">
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="awards" aria-labelledby="awards-title">
+      <h2 class="section-title" id="awards-title">Honors &amp; Awards</h2>
+      <ul class="awards">
+        <li><span>Tongji University Outstanding Student Award</span><span class="rank">Top 3%</span></li>
+        <li><span>ZhongAn Outstanding Individual Award</span><span class="rank">Top 1%</span></li>
+        <li><span>ZhongAn Excellent Team Award</span></li>
+      </ul>
+    </section>
+
+    <section id="beyond" aria-labelledby="beyond-title">
+      <h2 class="section-title" id="beyond-title">Beyond the Lab</h2>
+      <div class="personal">
+        <a class="bird-photo" href="images/baibai.jpg" target="_blank" rel="noopener" aria-label="View a photo of Baibai">
+          <img src="images/baibai.jpg" alt="Baibai, Yousen's pet bird" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Baibai</span>
+        </a>
+        <div>
+          <h3>Meet Baibai (白白).</h3>
+          <p>Say hi to Baibai, my pet bird and toughest alignment problem yet!</p>
+        </div>
+      </div>
+    </section>
+
+    <footer><span>© 2026 Yousen Tang · Updated December 2026</span><a href="#about">Back to top ↑</a></footer>
+  </main>
+</div>
+<script>
+  // Original lightweight scroll-spy: anchor navigation works without JavaScript.
+  const links = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+  const sections = [...new Set(links.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean))];
+  let pending = false;
+  function updateCurrent() {
+    pending = false;
+    const threshold = Math.min(155, window.innerHeight * 0.24);
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= threshold) current = section;
+      else break;
     }
-  
-    window.addEventListener('DOMContentLoaded', () => {
-      typeWriter();
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 5;
+    if (bottom && sections.length) current = sections[sections.length - 1];
+    if (!current) return;
+    links.forEach(link => {
+      const isActive = link.hash === '#' + current.id;
+      link.classList.toggle('active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'location');
+        const nav = link.closest('.mobile-toc');
+        if (nav && nav.clientWidth && (link.offsetLeft < nav.scrollLeft || link.offsetLeft + link.offsetWidth > nav.scrollLeft + nav.clientWidth)) {
+          nav.scrollLeft = link.offsetLeft - 8;
+        }
+      }
+      else link.removeAttribute('aria-current');
     });
-    */
-    </script>
-    <script>
-    tsParticles.load("tsparticles", {
-      fullScreen: {
-        enable: false
-      },
-    
-      background: {
-        color: {
-          value: "#f8fafc"
-        }
-      },
-    
-      fpsLimit: 60,
-    
-      particles: {
-        number: {
-          value: 80,
-          density: {
-            enable: true,
-            area: 800
-          }
-        },
-    
-        color: {
-          value: "#9ca3af"
-        },
-    
-        links: {
-          enable: true,
-          distance: 140,
-          color: "#d1d5db",
-          opacity: 0.35,
-          width: 1
-        },
-    
-        move: {
-          enable: true,
-          speed: 0.6,
-          outModes: {
-            default: "bounce"
-          }
-        },
-    
-        opacity: {
-          value: 0.6
-        },
-    
-        size: {
-          value: { min: 1, max: 3 }
-        }
-      },
-    
-      interactivity: {
-        events: {
-          onHover: {
-            enable: true,
-            mode: "repulse"
-          },
-          resize: true
-        },
-    
-        modes: {
-          repulse: {
-            distance: 90,
-            duration: 0.4
-          }
-        }
-      },
-    
-      detectRetina: true
-    });
-    </script>
-  </body>
+  }
+  function scheduleUpdate() {
+    if (!pending) { pending = true; requestAnimationFrame(updateCurrent); }
+  }
+  window.addEventListener('scroll', scheduleUpdate, {passive:true});
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('hashchange', scheduleUpdate);
+  window.addEventListener('load', scheduleUpdate);
+  document.querySelectorAll('details').forEach(el => el.addEventListener('toggle', scheduleUpdate));
+  updateCurrent();
+</script>
+</body>
 </html>
