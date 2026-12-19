@@ -358,55 +358,88 @@ footer{font-size:14px}
 }
 
 
-/* Final visual direction: neutral near-white, cardinal accents, and a clearly legible profile rail. */
-:root{--red:#8c1515;--red-dark:#65100f;--ink:#242424;--muted:#555b61;--line:#e3e5e7}
-html,body{background:#fafafa!important;color:#242424}
+/* Final pass: larger academic layout, true white canvas, and compact research captions. */
+:root{--red:#8c1515;--red-dark:#65100f;--ink:#202124;--muted:#50545a;--line:#e5e7e9}
+html,body{background:#fff!important;color:#202124}
 .layout,main,.side,.mobile-toc,.research-map,.research-figure,.research-stage,
-.pub-list,.experience-list,.pub,.experience,.personal,footer{background:transparent!important}
-.layout{width:min(1480px,calc(100% - 64px));gap:48px}
+.pub-list,.experience-list,.pub,.experience,.personal,footer{background:#fff!important}
+.layout{width:min(1540px,calc(100% - 56px));gap:54px}
 @media(min-width:1121px){
-  .layout{grid-template-columns:290px minmax(0,1fr);gap:48px}
-  .side{padding-right:16px}
-  .portrait{width:224px}
-  .side h1{font-size:35px;line-height:1.18;margin-top:20px;letter-spacing:-.8px}
-  .cn{font-size:16px;margin-bottom:14px}
-  .side .role,.side .current{font-size:16px;line-height:1.6}
-  .side .school{font-size:17px}
-  .links{font-size:15px;gap:16px;margin:0 0 30px}
-  .toc{padding-top:18px}
-  .toc a{font-size:18px;min-height:46px;padding:8px 13px;color:#555b61}
+ .layout{grid-template-columns:330px minmax(0,1fr);gap:54px}
+ .side{min-height:calc(100vh - 96px);padding:0 24px 28px 0;border-right:1px solid #e5e7e9}
+ .portrait{width:260px}
+ .side h1{font-size:39px;line-height:1.12;margin-top:22px;letter-spacing:-1px}
+ .cn{font-size:18px;margin:5px 0 17px}
+ .side .role,.side .current{font-size:18px;line-height:1.55}
+ .side .school{font-size:19px}
+ .links{font-size:16px;gap:18px;margin:0 0 34px}
+ .toc{padding-top:20px}
+ .toc a{font-size:21px;min-height:52px;padding:9px 15px}
 }
+body{font-size:18px;line-height:1.72}
+.hello,h2.section-title{font-size:31px;line-height:1.25}
+.intro{font-size:19px;line-height:1.78}
+.research-head h3{font-size:21px}
+.research-question{font-size:18px;line-height:1.65}
+.memory-view{padding-left:8px}
+.task-caption{font-size:15px;color:#555;margin-bottom:7px}
+.memory-view h4{font-size:21px;line-height:1.35;margin-bottom:8px}
+.memory-status{font-size:16px;line-height:1.5;margin:0 0 15px;color:#555;min-height:0}
+.research-topics{gap:7px 15px;margin-bottom:12px}
+.research-topics button{font-size:16px;line-height:1.5}
+.memory-question{font-size:17px;line-height:1.6;min-height:0;color:#333}
+.demo-caption{font-size:15px}
+.news-list li{font-size:18px}
+.news-list time{font-size:16px}
+.pub h3{font-size:21px}
+.authors,.venue,.venue.secondary,.venue-context{font-size:16px}
+.desc-body{font-size:18px;line-height:1.7}
+.exp-top h3{font-size:21px}
+.exp-date{font-size:16px}
+.exp-role{font-size:17px}
+.exp-project,.exp-highlights{font-size:18px;line-height:1.7}
+.awards li{font-size:18px}
+.awards .rank{font-size:16px}
 @media(min-width:701px) and (max-width:1120px){
-  .layout{width:calc(100% - 48px);grid-template-columns:230px minmax(0,1fr);gap:32px}
-  .portrait{width:184px}
-  .side h1{font-size:29px}
-  .side .role,.side .current{font-size:14.5px}
-  .toc a{font-size:16.5px;min-height:42px}
+ .layout{width:calc(100% - 44px);grid-template-columns:255px minmax(0,1fr);gap:34px}
+ .side{min-height:calc(100vh - 72px);padding-right:18px;border-right:1px solid #e5e7e9}
+ .portrait{width:205px}
+ .side h1{font-size:32px}
+ .side .role,.side .current{font-size:16px}
+ .toc a{font-size:18px;min-height:46px}
+ body{font-size:17px}
+ .intro,.desc-body,.exp-project,.exp-highlights{font-size:17px}
 }
 @media(max-width:700px){
-  .layout{width:calc(100% - 30px)}
-  .profile{grid-template-columns:112px minmax(0,1fr);column-gap:16px}
-  .portrait{width:112px}
-  .side h1{font-size:26px}
-  .side .role,.side .current{font-size:14px}
-  .side .school{font-size:15px}
-  .links{font-size:14px;gap:14px}
-  .mobile-toc a{font-size:14px;min-height:37px}
+ html,body{background:#fff!important}
+ .layout{width:calc(100% - 30px)}
+ .profile{grid-template-columns:112px minmax(0,1fr);column-gap:16px}
+ .portrait{width:112px}
+ .side h1{font-size:27px}
+ .side .role,.side .current{font-size:14.5px}
+ .side .school{font-size:15px}
+ .links{font-size:14px}
+ .mobile-toc{background:#fff!important}
+ .mobile-toc a{font-size:14px;min-height:38px}
+ body{font-size:16px;line-height:1.68}
+ .intro{font-size:16.5px}
+ .memory-view{padding-left:0}
+ .memory-view h4{font-size:17px}
+ .memory-status,.memory-question{font-size:14px}
+ .research-topics button{font-size:13.5px}
+ .news-list li{font-size:15.5px}
+ .pub h3{font-size:18.5px}
+ .desc-body,.exp-project,.exp-highlights{font-size:15.5px}
 }
-.toc{border-top-color:#e3e5e7}
+.toc{border-top-color:#e5e7e9}
 .toc a{color:#555b61}
 .toc a.active{color:#8c1515;border-left-color:#8c1515}
 a{color:#8c1515}
 .hello,h2.section-title{color:#8c1515}
-h2.section-title{border-bottom-color:#e3e5e7}
-.pub,.experience{border-bottom-color:#e3e5e7}
-.portrait{background:#f0f1f2}
+h2.section-title{border-bottom-color:#e5e7e9}
+.pub,.experience{border-bottom-color:#e5e7e9}
+.portrait{background:#f2f3f4}
 .exp-logo{background:transparent}
-body{font-size:17px;line-height:1.7}
-.intro{font-size:18px;line-height:1.75}
-.news-list li{font-size:17px}
-.pub h3{font-size:20px}
-.desc-body,.exp-project,.exp-highlights{font-size:17px}
 </style>
 </head>
 <body>
@@ -462,7 +495,7 @@ body{font-size:17px;line-height:1.7}
               <canvas id="robot-canvas" width="760" height="350" role="img" aria-label="A mobile robot places an apple, performs a separate book-moving task, then receives an unexpected request to fetch the apple. It retrieves the remembered location, navigates back, and grasps the apple.">Conceptual mobile manipulation illustration.</canvas>
             </div>
             <div class="memory-view" aria-label="Current task and research questions">
-              <div class="task-caption">Current instruction</div>
+              <div class="task-caption">Task</div>
               <h4 id="mem-task">"Put the apple on the table."</h4>
               <p class="memory-status" id="mem-status">Apple on the right-hand table</p>
               <div class="research-topics" aria-label="Explore research interests">
@@ -671,15 +704,15 @@ body{font-size:17px;line-height:1.7}
     const topics=Array.from(document.querySelectorAll('[data-research-time]'));
     let playing=!reduce.matches,visible=true,elapsed=0,last=0,frame=0,memoryKey='';
     const research=[
-      ['3D representation','How should a robot represent objects and spatial relationships in a changing scene?'],
-      ['Memory formation','What should it retain when the next task is unknown?'],
-      ['Memory retrieval','Given a new instruction, how can it retrieve a relevant memory and locate the object?'],
-      ['Long-horizon manipulation','How can recalled geometry guide navigation, re-observation and reusable manipulation skills?']
+      ['3D representation','Build a 3D map of objects and where they are.'],
+      ['Memory formation','Keep useful details before the next task is known.'],
+      ['Memory retrieval','Recall where the apple was left.'],
+      ['Long-horizon manipulation','Navigate back, re-check the apple, grasp it, and bring it back.']
     ];
     function memory(t){
       const idx=t<4.1?0:t<14.2?1:t<20.2?2:3;
       const task=t<4.1?'"Put the apple on the table."':t<14.2?'"Move the book."':'"Bring me the apple."';
-      const status=t<2.7?'Placing the apple':t<4.1?'Stored: apple on the right-hand table':t<14.2?'Future tasks unknown. Retain object, place and interaction.':t<16?'Recall: apple, right-hand table':t<20.2?'Navigate toward the remembered region':t<23.0?'Re-observe the apple and refine its pose':t<23.45?'Close gripper on the apple':t<25?'Lift the apple':'Carry the apple back';
+      const status=t<2.7?'Placing the apple':t<4.1?'Apple placed on the right table':t<14.2?'Save the apple’s location for later.':t<16?'Recall: apple · right table':t<20.2?'Navigate to the remembered spot':t<23.0?'Re-check the apple’s position':t<23.45?'Grasp the apple':t<25?'Lift the apple':'Bring the apple back';
       const key=[idx,task,status].join('|');
       if(key!==memoryKey){memoryKey=key;document.getElementById('mem-task').textContent=task;document.getElementById('mem-status').textContent=status;document.getElementById('mem-question').textContent=research[idx][1];topics.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)))}
       timeline.value=t;clock.value=Math.floor(t)+' / '+duration+' s';
