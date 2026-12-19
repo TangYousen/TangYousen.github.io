@@ -271,10 +271,8 @@ html,body,.layout,main,.side,.mobile-toc{background:#ffffff}
 @media(max-width:900px){.memory-status,.memory-question{min-height:0}.memory-status{margin-bottom:8px}.research-topics{gap:6px 16px}.memory-question{margin-bottom:7px}}
 
   
-/* Final readability pass: larger type, stronger sidebar presence, and a strictly white canvas. */
-html,body,.layout,main,.side,.mobile-toc,.research-map,.research-figure,.research-stage,
-.pub-list,.experience-list,.pub,.experience,.personal,footer{background-color:#fff!important}
-:root{--bg:#fff;--red:#8c1515;--red-dark:#65100f;--ink:#202124;--muted:#50545a;--line:#dedede}
+/* Final readability pass: larger type and stronger sidebar presence. */
+:root{--bg:#f5f6f7;--red:#8c1515;--red-dark:#65100f;--ink:#202124;--muted:#50545a;--line:#dfe1e4}
 body{font-size:17px;line-height:1.7;color:#202124}
 .layout{width:min(1500px,calc(100% - 48px));gap:42px}
 @media(min-width:1121px){
@@ -359,6 +357,21 @@ footer{font-size:14px}
   .personal p{font-size:15.5px}
 }
 
+
+/* Quiet, neutral canvas: remove the yellow cast without flattening everything to white. */
+html{background:#f5f6f7}
+body{background:#f5f6f7!important;color:#202124}
+.layout,main,.side,.mobile-toc,.research-map,.research-figure,.research-stage,
+.pub-list,.experience-list,.pub,.experience,.personal,footer{background:transparent!important}
+.toc{border-top-color:#dfe1e4}
+.toc a{color:#5f6368}
+.toc a.active{color:#8c1515;border-left-color:#8c1515}
+a{color:#8c1515}
+.hello,h2.section-title{color:#8c1515}
+h2.section-title{border-bottom-color:#dfe1e4}
+.pub,.experience{border-bottom-color:#dfe1e4}
+.portrait{background:#eceff1}
+.exp-logo{background:transparent}
 </style>
 </head>
 <body>
