@@ -632,6 +632,57 @@ a{color:#8c1515!important}
   .toc-heading{display:none!important}
 }
 
+
+/* Final sidebar fit and non-clickable technical-report figure. */
+@media(min-width:701px){
+  .side{max-height:none!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  .toc-heading{display:block!important;visibility:visible!important}
+}
+@media(max-width:700px){
+  .side{position:static!important;max-height:none!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  .side .toc{display:block!important;visibility:visible!important;max-height:none!important;overflow:visible!important}
+  .toc-heading{display:block!important;visibility:visible!important;margin:0 0 8px!important;padding:0 12px 8px!important}
+  .toc a{display:flex!important}
+}
+.toc-heading{
+  display:block!important;color:#626971!important;font-size:14px!important;
+  line-height:1.35!important;font-weight:750!important;letter-spacing:.08em!important;
+  text-transform:uppercase!important;padding:0 13px 9px!important;
+  margin:0 0 8px!important;border-bottom:1px solid #e4e7eb!important;
+}
+.chart-preview{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:stretch!important;gap:13px!important;box-sizing:border-box!important;
+  width:100%!important;max-width:560px!important;height:auto!important;min-height:330px!important;
+  padding:24px 25px!important;overflow:visible!important;
+  background:#fff!important;border:1px solid #e1e5e9!important;border-radius:9px!important;
+  box-shadow:0 2px 10px rgba(25,35,45,.035)!important;color:#202124!important;
+  text-decoration:none!important;cursor:default!important;
+}
+.chart-head{display:flex!important;flex-direction:column!important;gap:6px!important}
+.chart-kicker{font-size:11px!important;letter-spacing:.1em!important;font-weight:750!important;color:#8c1515!important}
+.chart-head strong{font-size:21px!important;line-height:1.3!important;color:#202124!important}
+.chart-subtitle{font-size:13px!important;line-height:1.45!important;color:#626971!important}
+.chart-legend{display:flex!important;gap:20px!important;flex-wrap:wrap!important;font-size:12px!important;color:#525960!important}
+.chart-legend span{display:inline-flex!important;align-items:center!important;gap:7px!important}
+.legend-dot{display:inline-block!important;width:9px!important;height:9px!important;border-radius:50%!important}
+.small-dot{background:#aeb5bd!important}.large-dot{background:#8c1515!important}
+.chart-block{display:flex!important;flex-direction:column!important;gap:9px!important}
+.chart-group{font-size:11px!important;letter-spacing:.065em!important;font-weight:750!important;color:#606871!important;margin:0 0 1px!important}
+.redesigned-block{padding-top:13px!important;border-top:1px solid #e7e9ec!important}
+.chart-row{display:grid!important;grid-template-columns:76px minmax(0,1fr) 48px!important;gap:10px!important;align-items:center!important}
+.chart-label{font-size:13px!important;color:#4c535a!important}
+.chart-track{display:block!important;height:13px!important;background:#f0f2f4!important;border-radius:99px!important;overflow:hidden!important}
+.chart-fill{display:block!important;height:100%!important;border-radius:99px!important}
+.small-fill{background:#aeb5bd!important}.large-fill{background:#8c1515!important}
+.chart-value{font-size:13px!important;font-variant-numeric:tabular-nums!important;text-align:right!important;color:#25292d!important}
+.chart-foot{font-size:12px!important;line-height:1.5!important;color:#555d65!important;border-top:1px solid #e7e9ec!important;padding-top:10px!important}
+@media(max-width:700px){
+ .chart-preview{max-width:100%!important;min-height:0!important;padding:19px!important;gap:11px!important}
+ .chart-head strong{font-size:19px!important}
+ .chart-row{grid-template-columns:66px minmax(0,1fr) 45px!important;gap:8px!important}
+}
+
 </style>
 </head>
 <body>
@@ -747,16 +798,44 @@ a{color:#8c1515!important}
           </div>
         </article>
         <article class="pub" id="bc">
-          <a class="media chart-preview" href="https://drive.google.com/file/d/1UDOGvSExyBLmu0uJn-H1f7htQVdslFEo/view?usp=sharing" target="_blank" rel="noopener" aria-label="Read Behavioral Cloning technical report">
-            <span class="chart-caption">Demonstrations &amp; policy capacity</span>
-            <span class="chart-legend"><span>1× params</span><span>16× params</span></span>
-            <span class="chart-group">Original expert</span>
-            <span class="bar-pair"><span>Small</span><span class="bar-track"><span class="bar" style="width:20%"></span></span><span>20%</span></span>
-            <span class="bar-pair"><span>Large</span><span class="bar-track"><span class="bar red" style="width:59.2%"></span></span><span>59.2%</span></span>
-            <span class="chart-group">Consistent expert</span>
-            <span class="bar-pair"><span>Small</span><span class="bar-track"><span class="bar" style="width:59.2%"></span></span><span>59.2%</span></span>
-            <span class="bar-pair"><span>Large</span><span class="bar-track"><span class="bar red" style="width:58%"></span></span><span>58%</span></span>
-          </a>
+          <figure class="media chart-preview" aria-label="Policy success rate comparison">
+            <div class="chart-head">
+              <span class="chart-kicker">OCBENCH · SUCCESS RATE</span>
+              <strong>Better demonstrations<br>close the policy-size gap</strong>
+              <span class="chart-subtitle">Small and large policies under two demonstration sets</span>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot small-dot"></i>Smaller policy</span>
+              <span><i class="legend-dot large-dot"></i>Larger policy</span>
+            </div>
+            <div class="chart-block">
+              <div class="chart-group">ORIGINAL DEMONSTRATIONS</div>
+              <div class="chart-row">
+                <span class="chart-label">Smaller</span>
+                <span class="chart-track"><i class="chart-fill small-fill" style="width:20%"></i></span>
+                <strong class="chart-value">20%</strong>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Larger</span>
+                <span class="chart-track"><i class="chart-fill large-fill" style="width:59.2%"></i></span>
+                <strong class="chart-value">59.2%</strong>
+              </div>
+            </div>
+            <div class="chart-block redesigned-block">
+              <div class="chart-group">REDESIGNED DEMONSTRATIONS</div>
+              <div class="chart-row">
+                <span class="chart-label">Smaller</span>
+                <span class="chart-track"><i class="chart-fill small-fill" style="width:59.2%"></i></span>
+                <strong class="chart-value">59.2%</strong>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Larger</span>
+                <span class="chart-track"><i class="chart-fill large-fill" style="width:58%"></i></span>
+                <strong class="chart-value">58%</strong>
+              </div>
+            </div>
+            <figcaption class="chart-foot">With redesigned demonstrations, the smaller policy reaches comparable success.</figcaption>
+          </figure>
           <div class="details">
             <h3><a href="https://drive.google.com/file/d/1UDOGvSExyBLmu0uJn-H1f7htQVdslFEo/view?usp=sharing" target="_blank" rel="noopener">Why Does Behavioral Cloning Need Large Policies?</a></h3>
             <p class="authors"><strong>Yousen Tang</strong> <span class="contrib">(advisor: Jiayuan Mao)</span></p>
