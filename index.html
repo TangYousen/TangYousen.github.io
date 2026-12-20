@@ -38,8 +38,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .links a{font-weight:500}
 .toc{display:flex;flex-direction:column;gap:0;margin:20px 0 0;border-top:1px solid var(--line);padding-top:12px;border-left:0}
 .toc a{color:#606268;padding:6px 0 6px 15px;font-size:19px;line-height:1.5;position:relative}
+.side .toc{position:relative}
+.side .toc::before{content:"";position:absolute;left:0;top:12px;bottom:0;width:1px;background:#e0e2e4;pointer-events:none}
 .toc a.active{color:var(--red);font-weight:650}
-.toc a.active::before{content:"";position:absolute;left:-1px;top:5px;bottom:5px;width:2px;background:var(--red)}
+.toc a.active::before{content:"";position:absolute;left:-1px;top:5px;bottom:5px;width:3px;background:var(--red)}
 .toc a:hover{color:var(--red);text-decoration:none}
 .mobile-toc{display:none}
 main{min-width:0}
@@ -221,7 +223,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
                 <button type="button" data-research-time="15.4" aria-pressed="false">Memory retrieval</button>
                 <button type="button" data-research-time="22.6" aria-pressed="false">Long-horizon manipulation</button>
               </div>
-          <p id="mem-question" class="memory-question">Persistent object identity and spatial relationships.</p>
+          <p id="mem-question" class="memory-question">Maintain a coherent 3D representation of the scene as it changes.</p>
         </figure>
       </div>
     </section>
@@ -384,7 +386,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
         </a>
         <div>
           <h3>Baibai (白白)</h3>
-          <p>My pet bird. I am the proud full-time cage cleaner.</p>
+          <p>My pet bird. Winner of Baibai’s unofficial Best Cage Cleaner Award.</p>
         </div>
       </div>
     </section>
@@ -539,7 +541,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
     const topics=Array.from(document.querySelectorAll('[data-research-time]'));
     let playing=!reduce.matches,visible=true,elapsed=0,last=0,frame=0,memoryKey='',lastUi=-1,background=null,staticFaces=null,lastDraw=-Infinity;
     const research=[
-      ['3D representation','Object-centric 3D geometry in a changing scene.'],
+      ['3D representation','Maintain a coherent 3D representation of the scene as it changes.'],
       ['Memory formation','Preserve object locations and interaction history before future tasks are known.'],
       ['Memory retrieval','Use a new instruction to retrieve relevant spatial memories.'],
       ['Long-horizon manipulation','Ground learned skills in remembered geometry and current observations.']
