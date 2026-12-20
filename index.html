@@ -326,6 +326,7 @@ footer{font-size:17px;line-height:1.55}
   .pub .p-links a{font-size:16px}
 }
 .pub .p-links .code-status{display:inline-flex;align-items:center;gap:6px;font-size:16px;line-height:1.3;color:#55585d;font-weight:500;padding:4px 2px}
+.exp-detail video{display:block;max-width:100%;height:auto;margin-top:10px}
 </style>
 </head>
 <body>
@@ -530,7 +531,7 @@ footer{font-size:17px;line-height:1.55}
             <p class="exp-summary">Led multi-agent path planning for warehouse robots from algorithm design and simulation through deployment in a logistics system.</p>
             <details class="exp-detail">
               <summary>View planning simulation</summary>
-              <img src="images/mapf.gif" alt="Multi-agent warehouse robot path planning simulation" loading="lazy" onerror="this.hidden=true">
+              <video id="planning-simulation" width="300" height="328" muted loop playsinline controls preload="auto" aria-label="Multi-agent warehouse robot path planning simulation" src="images/mapf.mp4"></video>
             </details>
           </div>
         </article>
@@ -992,6 +993,23 @@ footer{font-size:17px;line-height:1.55}
   window.addEventListener('load', scheduleUpdate);
   document.querySelectorAll('details').forEach(el => el.addEventListener('toggle', scheduleUpdate));
   updateCurrent();
+</script>
+<script>
+  (() => {
+    const video = document.getElementById('planning-simulation');
+    const details = video.closest('details');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function syncPlayback() {
+      if (!details.open) video.pause();
+      else if (!reducedMotion.matches) {
+        video.muted = true;
+        const playback = video.play();
+        if (playback) playback.catch(() => {});
+      }
+    }
+    details.addEventListener('toggle', syncPlayback);
+    syncPlayback();
+  })();
 </script>
 </body>
 </html>
