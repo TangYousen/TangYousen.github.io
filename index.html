@@ -157,6 +157,33 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 }
 @media(max-width:480px){.pub .media{max-width:100%}.rank{font-size:14px}.experience{grid-template-columns:76px minmax(0,1fr);gap:12px}.exp-logo{width:76px;height:76px}footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Preview refinements: icons remain subordinate to academic content. */
+@font-face{font-family:AcademicIcons;src:url(data:font/woff;base64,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) format('woff');font-display:block}
+.academic-icon{font-family:AcademicIcons!important;font-weight:normal;font-style:normal;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:1;font-size:1.15em;speak:none}
+.links{gap:14px;column-gap:14px;row-gap:9px;margin-top:17px}
+.links a{display:inline-flex;align-items:center;gap:5px;color:#50535a;font-size:15px;white-space:nowrap}
+.links .academic-icon{color:var(--red);font-size:18px}
+.links a:hover{color:var(--red)}
+.side .toc a{border-radius:0 3px 3px 0;transition:background .15s,color .15s}
+.side .toc a:hover{background:#f8f5f5}
+.section-title{padding-bottom:12px;margin-bottom:19px}
+.news-list{margin-top:4px}
+.news-list li{position:relative;padding:7px 0;grid-template-columns:126px minmax(0,1fr);gap:12px}
+.news-list time{display:flex;align-items:baseline;gap:10px}
+.news-list time::before{content:"";width:6px;height:6px;border-radius:50%;background:#b7b7b7;display:inline-block;flex:0 0 6px;transform:translateY(-2px)}
+.news-list li:first-child time::before{background:var(--red)}
+.p-links{margin-top:10px;gap:10px 14px;align-items:center}
+.p-links a{display:inline-flex;gap:6px;align-items:center;font-size:15px;line-height:1.35;padding:5px 9px 5px 7px;border:1px solid #e0e0e0;border-radius:3px;color:#55585d;background:white;transition:color .15s,border-color .15s}
+.p-links .academic-icon{color:var(--red);font-size:17px}
+.p-links a:hover{border-color:#b6a1a1;color:var(--red);text-decoration:none}
+.awards{margin:0}
+.awards li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:13px 0;border-bottom:1px solid #eee}
+.awards li:first-child{padding-top:5px}
+.award-title{display:flex;gap:13px;align-items:center;line-height:1.5;font-weight:500}
+.award-title .academic-icon{width:29px;height:29px;display:grid;place-items:center;font-size:22px;color:#8c1515;flex:0 0 29px}
+.rank{font-size:16px;font-weight:650;white-space:nowrap;color:var(--red);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:1120px){.links{column-gap:12px}.links a{font-size:14px}.links .academic-icon{font-size:16px}}
+@media (max-width:760px){.links{gap:8px 12px;margin-top:8px}.links a{font-size:13.5px}.links .academic-icon{font-size:16px}.news-list li{grid-template-columns:89px minmax(0,1fr);gap:9px}.news-list time{gap:6px}.news-list time::before{width:5px;height:5px;flex-basis:5px}.awards li{gap:10px;padding:11px 0}.award-title{gap:9px}.award-title .academic-icon{font-size:20px;width:24px;flex-basis:24px}.rank{font-size:14px}.p-links a{font-size:14px}}
 </style>
 </head>
 <body>
@@ -170,9 +197,9 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
       <p class="school">Tongji University</p>
       <p class="current">Research Intern, Penn LabOne</p>
       <div class="links" aria-label="Academic links">
-        <a href="mailto:tangyousen@tongji.edu.cn">Email</a>
-        <a href="https://github.com/TangYousen" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://scholar.google.com/citations?user=cRdH5LgAAAAJ" target="_blank" rel="noopener">Scholar</a>
+        <a href="mailto:tangyousen@tongji.edu.cn"><span class="academic-icon" aria-hidden="true">&#xf01f0;</span><span>Email</span></a>
+        <a href="https://github.com/TangYousen" target="_blank" rel="noopener"><span class="academic-icon" aria-hidden="true">&#xf02a4;</span><span>GitHub</span></a>
+        <a href="https://scholar.google.com/citations?user=cRdH5LgAAAAJ" target="_blank" rel="noopener"><span class="academic-icon" aria-hidden="true">&#xf1180;</span><span>Scholar</span></a>
       </div>
     </div>
     <nav class="toc" aria-label="On this page">
@@ -250,7 +277,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
             <p class="authors">Zhongyu Xia, <strong>Yousen Tang</strong>, Yongtao Wang, Zhifeng Wang, Weijun Qin</p>
             <div class="venue-line"><span class="venue">CVPR 2026 (accepted)</span><strong class="venue-context">First student author</strong></div>
             <p class="desc-body">Pose-free temporal radar-camera fusion, metric-depth supervision and instance-guided refinement improve 3D detection under sparse observations. 47.29% 3D mAP on TJ4DRadSet (+5.47 pp) and 83.68% driving-corridor 3D mAP on View-of-Delft.</p>
-            <div class="p-links"><a href="https://arxiv.org/abs/2603.11566" target="_blank" rel="noopener">[Paper]</a><a href="https://github.com/VDIGPKU/R4Det" target="_blank" rel="noopener">[Code]</a></div>
+            <div class="p-links"><a href="https://arxiv.org/abs/2603.11566" target="_blank" rel="noopener"><span class="academic-icon" aria-hidden="true">&#xf09ee;</span><span>Paper</span></a><a href="https://github.com/VDIGPKU/R4Det" target="_blank" rel="noopener"><span class="academic-icon" aria-hidden="true">&#xf0174;</span><span>Code</span></a></div>
           </div>
         </article>
         <article class="pub" id="3dvla">
@@ -262,7 +289,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
             <p class="authors">Zhongyu Xia*, <strong>Yousen Tang*</strong>, Bingqing Wei, Yongtao Wang</p>
             <div class="venue-line"><span class="venue">CVPR 2027 (submitted)</span><strong class="venue-context">* Equal contribution</strong></div>
             <p class="desc-body">Multi-view spatial fusion and occluded-feature completion integrate 3D context into pretrained VLAs. X-VLA success on RoboTwin 2.0 Hard improves from 39.0% to 48.2%.</p>
-            <div class="p-links"><a href="https://arxiv.org/abs/2605.29416" target="_blank" rel="noopener">[Paper]</a></div>
+            <div class="p-links"><a href="https://arxiv.org/abs/2605.29416" target="_blank" rel="noopener"><span class="academic-icon" aria-hidden="true">&#xf09ee;</span><span>Paper</span></a></div>
           </div>
         </article>
         <article class="pub" id="bc">
@@ -304,7 +331,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
             <p class="authors"><strong>Yousen Tang</strong> <span class="contrib">(advisor: Jiayuan Mao)</span></p>
             <div class="venue-line"><span class="venue">Technical Report, November 2026</span></div>
             <p class="desc-body">More consistent expert demonstrations enable a ResMLP with 1/16 as many parameters to achieve comparable OCBench success. Ablations identify gripper timing and limited expert-action coverage as key factors in policy-capacity requirements.</p>
-            <div class="p-links"><a href="https://drive.google.com/file/d/1UDOGvSExyBLmu0uJn-H1f7htQVdslFEo/view?usp=sharing" target="_blank" rel="noopener">[Report]</a></div>
+            <div class="p-links"><a href="https://drive.google.com/file/d/1UDOGvSExyBLmu0uJn-H1f7htQVdslFEo/view?usp=sharing" target="_blank" rel="noopener"><span class="academic-icon" aria-hidden="true">&#xf09ee;</span><span>Report</span></a></div>
           </div>
         </article>
       </div>
@@ -371,10 +398,10 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
     <section id="awards" aria-labelledby="awards-title">
       <h2 class="section-title" id="awards-title">Honors &amp; Awards</h2>
       <ul class="awards">
-        <li><span>Tongji University Outstanding Student Award</span><span class="rank">Top 3%</span></li>
-        <li><span>ZhongAn Outstanding Individual Award</span><span class="rank">Top 1%</span></li>
-        <li><span>ZhongAn Excellent Team Award</span><span class="rank">Top 1%</span></li>
-        <li><span>NHZ Debate League Global Championship</span><span class="rank">Global Champion</span></li>
+        <li><span class="award-title"><span class="academic-icon" aria-hidden="true">&#xf1180;</span><span>Tongji University Outstanding Student Award</span></span><span class="rank">Top 3%</span></li>
+        <li><span class="award-title"><span class="academic-icon" aria-hidden="true">&#xf1326;</span><span>ZhongAn Outstanding Individual Award</span></span><span class="rank">Top 1%</span></li>
+        <li><span class="award-title"><span class="academic-icon" aria-hidden="true">&#xf0b58;</span><span>ZhongAn Excellent Team Award</span></span><span class="rank">Top 1%</span></li>
+        <li><span class="award-title"><span class="academic-icon" aria-hidden="true">&#xf053a;</span><span>NHZ Debate League Global Championship</span></span><span class="rank">Global Champion</span></li>
       </ul>
     </section>
 
