@@ -300,6 +300,31 @@ footer{font-size:17px;line-height:1.55}
   .exp-date{white-space:normal}
   .links{column-gap:12px}
 }
+
+/* Publications use a compact, balanced two-column reading rhythm. */
+.pub{grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:24px;align-items:center;padding-top:19px;padding-bottom:20px}
+.pub .media{align-self:center}
+.pub .details{min-width:0}
+.pub .details h3{font-size:22px;line-height:1.34;margin-bottom:5px}
+.pub .authors{font-size:17px;line-height:1.43;margin-bottom:4px}
+.pub .venue-line{font-size:17px;line-height:1.45;gap:4px 10px;margin-bottom:5px}
+.pub .desc-body{font-size:17px;line-height:1.53;margin-bottom:5px}
+.pub .p-links{margin-top:7px;gap:8px 12px}
+.pub .p-links a{font-size:16px;line-height:1.3;padding:4px 9px 4px 7px}
+.pub .p-links .academic-icon{font-size:17px}
+@media(min-width:761px) and (max-width:1120px){
+  .pub{grid-template-columns:minmax(0,39%) minmax(0,1fr);gap:20px}
+}
+@media(max-width:950px){
+  .pub{grid-template-columns:1fr;gap:13px}
+  .pub .media{align-self:start}
+}
+@media(max-width:760px){
+  .pub .details h3{font-size:21px;line-height:1.35}
+  .pub .authors,.pub .venue-line{font-size:16px}
+  .pub .desc-body{font-size:17px;line-height:1.55}
+  .pub .p-links a{font-size:16px}
+}
 </style>
 </head>
 <body>
