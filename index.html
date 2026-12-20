@@ -184,6 +184,122 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 .rank{font-size:16px;font-weight:650;white-space:nowrap;color:var(--red);text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:1120px){.links{column-gap:12px}.links a{font-size:14px}.links .academic-icon{font-size:16px}}
 @media (max-width:760px){.links{gap:8px 12px;margin-top:8px}.links a{font-size:13.5px}.links .academic-icon{font-size:16px}.news-list li{grid-template-columns:89px minmax(0,1fr);gap:9px}.news-list time{gap:6px}.news-list time::before{width:5px;height:5px;flex-basis:5px}.awards li{gap:10px;padding:11px 0}.award-title{gap:9px}.award-title .academic-icon{font-size:20px;width:24px;flex-basis:24px}.rank{font-size:14px}.p-links a{font-size:14px}}
+
+/* Readable academic typography: keep supporting information comfortably legible. */
+body{font-size:20px;line-height:1.68}
+.layout{grid-template-columns:350px minmax(0,1fr);gap:42px}
+section{margin-bottom:54px}
+h2{font-size:35px}
+.intro{font-size:21px;line-height:1.72}
+.cn{font-size:20px}
+.school{font-size:20px}
+.role,.current{font-size:19px;line-height:1.48}
+.links{gap:9px 12px;margin-top:18px}
+.links a{font-size:19px;font-weight:600;color:#343434;line-height:1.4;gap:5px;padding:3px 0}
+.links .academic-icon{font-size:20px}
+.toc a{font-size:20px;padding-top:7px;padding-bottom:7px}
+.research-head h3{font-size:26px}
+.research-note,.demo-toggle,.demo-controls output,.demo-caption{font-size:17px}
+.memory-view h4{font-size:24px}
+.memory-status{font-size:19px}
+.research-topics button{font-size:18px;line-height:1.48}
+.memory-question{font-size:20px;line-height:1.6}
+.news-list li{font-size:20px;line-height:1.65;grid-template-columns:140px minmax(0,1fr);gap:15px;padding:9px 0}
+.news-list time{font-size:18px;line-height:1.65;font-weight:600;color:#55585d}
+.news-list time::before{width:7px;height:7px;flex-basis:7px}
+.details h3{font-size:25px;line-height:1.36}
+.authors,.venue-line{font-size:19px}
+.desc-body{font-size:20px;line-height:1.65}
+.p-links a{font-size:18px;line-height:1.35;padding:6px 11px 6px 9px;font-weight:600;color:#3e4246}
+.p-links .academic-icon{font-size:19px}
+.chart-head{font-size:19px}
+.chart-legend,.chart-group,.chart-row{font-size:16px;line-height:1.5}
+.chart-legend{color:#50535a}
+.chart-group{color:#4e5054;margin-bottom:5px}
+.chart-row{grid-template-columns:74px minmax(0,1fr) 56px;gap:8px}
+.chart-track{height:14px}
+.chart-block{margin-bottom:12px}
+.exp-top{flex-wrap:wrap;gap:4px 14px}
+.exp-top h3{font-size:24px;line-height:1.35}
+.exp-date{font-size:18px;color:#55585d}
+.exp-role{font-size:19px;line-height:1.5}
+.exp-summary{font-size:20px;line-height:1.65}
+.exp-detail{font-size:18px}
+.experience{padding-top:16px;padding-bottom:16px}
+.awards li{font-size:20px;padding:14px 0;gap:18px}
+.award-title{font-weight:600;line-height:1.5}
+.award-title .academic-icon{font-size:24px}
+.rank{font-size:19px;font-weight:650}
+.personal h3{font-size:23px}
+.personal p{font-size:20px}
+footer{font-size:17px;line-height:1.55}
+@media(min-width:761px) and (max-width:1120px){
+  .layout{grid-template-columns:280px minmax(0,1fr);gap:28px}
+  .links{column-gap:12px}
+  .links a{font-size:18px}
+  .intro{font-size:20px}
+  .toc a{font-size:19px}
+  .school,.current,.role{font-size:18px}
+  .chart-preview{padding:14px}
+  .chart-row{grid-template-columns:68px minmax(0,1fr) 54px;gap:6px}
+  .news-list li{grid-template-columns:132px minmax(0,1fr);gap:12px}
+}
+@media(min-width:761px) and (max-width:950px){
+  .layout{grid-template-columns:230px minmax(0,1fr);gap:22px}
+  .links{row-gap:6px}
+  .news-list li{grid-template-columns:122px minmax(0,1fr);gap:10px}
+  .news-list time{font-size:17px}
+  .awards li{grid-template-columns:minmax(0,1fr);gap:3px}
+  .rank{text-align:left;margin-left:42px}
+}
+@media(max-width:760px){
+  body{font-size:18px;line-height:1.68}
+  .layout{display:block}
+  section{margin-bottom:42px}
+  h2{font-size:29px}
+  .profile h1{font-size:29px}
+  .cn,.role,.school,.current{font-size:17px}
+  .portrait{grid-row:1/6}
+  .links{grid-column:1/-1;margin-top:12px;gap:8px 16px}
+  .links a{font-size:18px;gap:6px}
+  .links .academic-icon{font-size:20px}
+  .mobile-toc a{font-size:17px;padding:6px 0}
+  .intro{font-size:18px;line-height:1.7}
+  .research-head h3{font-size:22px}
+  .research-note,.demo-toggle,.demo-controls output,.demo-caption{font-size:16px}
+  .memory-view h4{font-size:20px}
+  .memory-status{font-size:17px}
+  .research-topics button{font-size:17px}
+  .memory-question{font-size:18px}
+  .news-list li{font-size:18px;grid-template-columns:112px minmax(0,1fr);gap:10px;padding:9px 0}
+  .news-list time{font-size:16px;white-space:nowrap}
+  .details h3{font-size:22px}
+  .authors,.venue-line{font-size:17px}
+  .desc-body{font-size:18px}
+  .p-links a{font-size:17px}
+  .chart-head{font-size:18px}
+  .chart-group,.chart-legend,.chart-row{font-size:16px}
+  .chart-row{grid-template-columns:70px minmax(0,1fr) 54px;gap:7px}
+  .exp-top h3{font-size:21px}
+  .exp-role,.exp-date,.exp-detail{font-size:17px}
+  .exp-summary{font-size:18px}
+  .awards li{font-size:18px;padding:13px 0;gap:12px}
+  .award-title .academic-icon{font-size:22px}
+  .rank{font-size:18px}
+  .personal h3{font-size:21px}
+  .personal p{font-size:18px}
+  footer{font-size:16px}
+}
+@media(max-width:520px){
+  .news-list li{grid-template-columns:1fr;gap:3px;padding:11px 0}
+  .news-list time{font-size:17px}
+  .news-list li>span{padding-left:13px}
+  .awards li{grid-template-columns:1fr;gap:4px}
+  .rank{text-align:left;margin-left:33px}
+  .exp-top{gap:3px 6px}
+  .exp-date{white-space:normal}
+  .links{column-gap:12px}
+}
 </style>
 </head>
 <body>
