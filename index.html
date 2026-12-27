@@ -332,7 +332,7 @@ footer{font-size:17px;line-height:1.55}
 #beyond .personal{grid-template-columns:156px minmax(0,1fr);gap:23px}
 #beyond .bird-photo img{width:156px;height:156px;object-fit:cover;object-position:50% 43%}
 .animals{margin-top:28px;min-width:0}
-.animals-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+.animals-heading{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;margin-bottom:10px}
 .animals-heading h3{font-size:21px;line-height:1.4;font-weight:600;margin:0}
 .animal-controls{display:flex;gap:6px;align-items:center}
 .animal-arrow{border:1px solid var(--line);border-radius:3px;background:white;color:var(--red);width:32px;height:30px;display:grid;place-items:center;line-height:1;font-size:22px;padding:0;cursor:pointer}
@@ -344,7 +344,8 @@ footer{font-size:17px;line-height:1.55}
 .animal-shot img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
 .animal-shot:focus-visible{outline-offset:-3px}
 .animal-heading-copy{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
-.animal-hint{color:#777b80;font-size:14px;font-weight:400;line-height:1.5}
+.animal-caption,.animal-hint{color:#777b80;font-size:14px;font-weight:400;line-height:1.5}
+.animal-hint{font-size:12px;text-align:right}
 .animal-controls{flex-shrink:0}
 .animal-shot{cursor:zoom-in}
 .animal-strip.dragging .animal-shot{cursor:grabbing}
@@ -365,8 +366,11 @@ footer{font-size:17px;line-height:1.55}
 .animal-dialog.is-single .animal-dialog-nav{display:none}
 html:has(.animal-dialog[open]){overflow:hidden}
 @media(max-width:600px){
-  .animal-heading-copy{gap:3px 9px}
-  .animal-hint{font-size:12px}
+  .animals-heading{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+  .animal-heading-copy{gap:3px 9px;grid-column:1;grid-row:1}
+  .animal-controls{grid-column:2;grid-row:1}
+  .animal-caption,.animal-hint{font-size:12px}
+  .animal-hint{grid-column:1/-1;grid-row:2;text-align:left}
   .animal-dialog{padding:10px 12px 18px}
   .animal-dialog[open]{grid-template-rows:44px minmax(0,1fr);gap:8px}
   .animal-dialog-stage{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) 46px;gap:8px}
@@ -618,7 +622,8 @@ html:has(.animal-dialog[open]){overflow:hidden}
       </div>
       <div class="animals" aria-labelledby="animals-title">
         <div class="animals-heading">
-          <div class="animal-heading-copy"><h3 id="animals-title">Animals :)</h3><span class="animal-hint" id="animal-hint">Click any photo to enlarge.</span></div>
+          <div class="animal-heading-copy"><h3 id="animals-title">Animals :)</h3><span class="animal-caption">Some animals I've met along the way.</span></div>
+          <span class="animal-hint" id="animal-hint">Click any photo to enlarge.</span>
           <div class="animal-controls">
             <button type="button" class="animal-arrow" id="animal-prev" aria-label="Previous photos" disabled>&lsaquo;</button>
             <button type="button" class="animal-arrow" id="animal-next" aria-label="Next photos">&rsaquo;</button>
@@ -632,7 +637,6 @@ html:has(.animal-dialog[open]){overflow:hidden}
           <a class="animal-shot" href="images/animals/hedgehog.webp" style="--ratio:0.7500" aria-label="Enlarge: A hedgehog on the grass"><img src="images/animals/thumbs/hedgehog.webp" width="825" height="1100" loading="lazy" decoding="async" alt="A hedgehog on the grass" draggable="false"></a>
           <a class="animal-shot" href="images/animals/campus-cat.webp" style="--ratio:0.7500" aria-label="Enlarge: A ginger cat sitting outdoors at night"><img src="images/animals/thumbs/campus-cat.webp" width="825" height="1100" loading="lazy" decoding="async" alt="A ginger cat sitting outdoors at night" draggable="false"></a>
           <a class="animal-shot" href="images/animals/white-dog.webp" style="--ratio:0.7500" aria-label="Enlarge: A white dog resting on the grass"><img src="images/animals/thumbs/white-dog.webp" width="825" height="1100" loading="lazy" decoding="async" alt="A white dog resting on the grass" draggable="false"></a>
-          <a class="animal-shot" href="images/animals/curious-ginger.webp" style="--ratio:0.7904" aria-label="Enlarge: A ginger cat looking closely at the camera"><img src="images/animals/thumbs/curious-ginger.webp" width="690" height="873" loading="lazy" decoding="async" alt="A ginger cat looking closely at the camera" draggable="false"></a>
           <a class="animal-shot" href="images/animals/black-dog.webp" style="--ratio:1.7771" aria-label="Enlarge: A black dog in profile"><img src="images/animals/thumbs/black-dog.webp" width="1100" height="619" loading="lazy" decoding="async" alt="A black dog in profile" draggable="false"></a>
           <a class="animal-shot" href="images/animals/baibai-perched.webp" style="--ratio:0.5618" aria-label="Enlarge: Baibai perched inside the cage"><img src="images/animals/thumbs/baibai-perched.webp" width="618" height="1100" loading="lazy" decoding="async" alt="Baibai perched inside the cage" draggable="false"></a>
           <a class="animal-shot" href="images/animals/little-ginger.webp" style="--ratio:0.7500" aria-label="Enlarge: A small ginger kitten looking up"><img src="images/animals/thumbs/little-ginger.webp" width="825" height="1100" loading="lazy" decoding="async" alt="A small ginger kitten looking up" draggable="false"></a>
