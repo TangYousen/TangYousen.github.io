@@ -343,13 +343,39 @@ footer{font-size:17px;line-height:1.55}
 .animal-shot{flex:0 0 auto;display:block;width:calc(var(--animal-height) * var(--ratio));height:var(--animal-height);background:#f3f3f3;border-radius:3px;overflow:hidden;scroll-snap-align:start;cursor:inherit;outline-offset:-3px}
 .animal-shot img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
 .animal-shot:focus-visible{outline-offset:-3px}
-.animal-dialog{border:none;background:#fff;border-radius:4px;padding:12px;max-width:min(92vw,1050px);max-height:92dvh;overflow:hidden;color:var(--ink)}
-.animal-dialog::backdrop{background:rgba(0,0,0,.78)}
-.animal-dialog figure{margin:0}
-.animal-dialog img{display:block;max-width:100%;max-height:calc(92dvh - 82px);width:auto;height:auto;object-fit:contain;margin:auto}
-.animal-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px}
-.animal-dialog-close{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:3px;padding:4px 12px;cursor:pointer;font-size:15px}
-.animal-dialog-close:hover{color:var(--red)}
+.animal-heading-copy{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
+.animal-hint{color:#777b80;font-size:14px;font-weight:400;line-height:1.5}
+.animal-controls{flex-shrink:0}
+.animal-shot{cursor:zoom-in}
+.animal-strip.dragging .animal-shot{cursor:grabbing}
+#beyond .bird-photo{cursor:zoom-in}
+.animal-dialog{position:fixed;inset:0;margin:0;border:none;background:transparent;border-radius:0;padding:18px clamp(12px,3vw,48px) 32px;width:100%;height:100dvh;max-width:none;max-height:none;color:#f4f4f4;overflow:hidden;overscroll-behavior:contain}
+.animal-dialog[open]{display:grid;grid-template-rows:48px minmax(0,1fr);gap:12px}
+.animal-dialog::backdrop{background:rgba(18,18,18,.94)}
+.animal-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.animal-dialog-count{font-size:13px;letter-spacing:.08em;color:#d0d0d0;font-variant-numeric:tabular-nums}
+.animal-dialog-stage{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:clamp(8px,2.2vw,34px);align-items:center;min-height:0;min-width:0}
+.animal-dialog-picture{margin:0;min-width:0;min-height:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.animal-dialog-picture img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:2px;box-shadow:0 5px 35px rgba(0,0,0,.18);cursor:default}
+.animal-dialog-nav,.animal-dialog-close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:#f4f4f4;cursor:pointer}
+.animal-dialog-nav:hover:not(:disabled),.animal-dialog-close:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
+.animal-dialog-nav:focus-visible,.animal-dialog-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.animal-dialog-nav:disabled{opacity:.23;cursor:default}
+.animal-dialog.is-single .animal-dialog-stage{grid-template-columns:minmax(0,1fr)}
+.animal-dialog.is-single .animal-dialog-nav{display:none}
+html:has(.animal-dialog[open]){overflow:hidden}
+@media(max-width:600px){
+  .animal-heading-copy{gap:3px 9px}
+  .animal-hint{font-size:12px}
+  .animal-dialog{padding:10px 12px 18px}
+  .animal-dialog[open]{grid-template-rows:44px minmax(0,1fr);gap:8px}
+  .animal-dialog-stage{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) 46px;gap:8px}
+  .animal-dialog-picture{grid-column:1/-1;grid-row:1}
+  .animal-dialog-stage [data-step="-1"]{grid-column:1;grid-row:2;justify-self:center}
+  .animal-dialog-stage [data-step="1"]{grid-column:2;grid-row:2;justify-self:center}
+  .animal-dialog.is-single .animal-dialog-stage{grid-template-rows:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:no-preference){.animal-dialog[open]{animation:animal-viewer-in .14s ease-out}@keyframes animal-viewer-in{from{opacity:0}to{opacity:1}}}
 @media(max-width:760px){
   #beyond .personal{grid-template-columns:110px minmax(0,1fr);gap:15px}
   #beyond .bird-photo img{width:110px;height:110px}
@@ -592,13 +618,13 @@ footer{font-size:17px;line-height:1.55}
       </div>
       <div class="animals" aria-labelledby="animals-title">
         <div class="animals-heading">
-          <h3 id="animals-title">Animals :)</h3>
+          <div class="animal-heading-copy"><h3 id="animals-title">Animals :)</h3><span class="animal-hint" id="animal-hint">Click any photo to enlarge.</span></div>
           <div class="animal-controls">
             <button type="button" class="animal-arrow" id="animal-prev" aria-label="Previous photos" disabled>&lsaquo;</button>
             <button type="button" class="animal-arrow" id="animal-next" aria-label="Next photos">&rsaquo;</button>
           </div>
         </div>
-        <div class="animal-strip" id="animal-strip" aria-label="Animal photographs">
+        <div class="animal-strip" id="animal-strip" aria-label="Animal photographs" aria-describedby="animal-hint">
           <a class="animal-shot" href="images/animals/peekaboo-cat.webp" style="--ratio:1.4628" aria-label="Enlarge: A cat peeking out from beneath a ledge"><img src="images/animals/thumbs/peekaboo-cat.webp" width="1100" height="752" loading="lazy" decoding="async" alt="A cat peeking out from beneath a ledge" draggable="false"></a>
           <a class="animal-shot" href="images/animals/toad-in-grass.webp" style="--ratio:0.7500" aria-label="Enlarge: A toad sitting among blades of grass"><img src="images/animals/thumbs/toad-in-grass.webp" width="825" height="1100" loading="lazy" decoding="async" alt="A toad sitting among blades of grass" draggable="false"></a>
           <a class="animal-shot" href="images/animals/sleepy-puppy.webp" style="--ratio:1.3333" aria-label="Enlarge: A brown puppy lying on its back"><img src="images/animals/thumbs/sleepy-puppy.webp" width="1100" height="825" loading="lazy" decoding="async" alt="A brown puppy lying on its back" draggable="false"></a>
@@ -616,12 +642,15 @@ footer{font-size:17px;line-height:1.55}
           <a class="animal-shot" href="images/animals/golden-ginkgo.webp" style="--ratio:0.7500" aria-label="Enlarge: Golden ginkgo leaves in autumn"><img src="images/animals/thumbs/golden-ginkgo.webp" width="825" height="1100" loading="lazy" decoding="async" alt="Golden ginkgo leaves in autumn" draggable="false"></a>
         </div>
       </div>
-      <dialog id="animal-dialog" class="animal-dialog" aria-label="Enlarged photograph">
-        <figure><img alt=""></figure>
-        <div class="animal-dialog-bar">
-          <button type="button" class="animal-arrow" data-step="-1" aria-label="Previous photograph">&lsaquo;</button>
-          <button type="button" class="animal-arrow" data-step="1" aria-label="Next photograph">&rsaquo;</button>
-          <button type="button" class="animal-dialog-close">Close</button>
+      <dialog id="animal-dialog" class="animal-dialog" aria-label="Photo viewer">
+        <div class="animal-dialog-top">
+          <span class="animal-dialog-count" aria-live="polite"></span>
+          <button type="button" class="animal-dialog-close" aria-label="Close enlarged photo" autofocus><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="animal-dialog-stage">
+          <button type="button" class="animal-dialog-nav" data-step="-1" aria-label="Previous photograph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <figure class="animal-dialog-picture"><img alt="" decoding="async"></figure>
+          <button type="button" class="animal-dialog-nav" data-step="1" aria-label="Next photograph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </dialog>
 
@@ -1086,9 +1115,14 @@ footer{font-size:17px;line-height:1.55}
     if(!strip || !dialog || !prev || !next)return;
     const shots=Array.from(strip.querySelectorAll('.animal-shot'));
     const photo=dialog.querySelector('img');
+    const bird=document.querySelector('#beyond .bird-photo');
+    const counter=dialog.querySelector('.animal-dialog-count');
+    const stage=dialog.querySelector('.animal-dialog-stage');
+    const picture=dialog.querySelector('.animal-dialog-picture');
+    const closeButton=dialog.querySelector('.animal-dialog-close');
     const viewerPrev=dialog.querySelector('[data-step="-1"]');
     const viewerNext=dialog.querySelector('[data-step="1"]');
-    let current=0, down=null, dragged=false, restoreFocus=null;
+    let current=0, down=null, dragged=false, restoreFocus=null, activeShots=shots, imageToken=0;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     const update=()=>{
       prev.disabled=strip.scrollLeft<=2;
@@ -1125,26 +1159,59 @@ footer{font-size:17px;line-height:1.55}
     strip.addEventListener('pointerleave',()=>{if(!dragged)finish();});
     strip.addEventListener('dragstart',e=>e.preventDefault());
     const show=(i)=>{
-      current=Math.max(0,Math.min(shots.length-1,i));
-      const a=shots[current];photo.src=a.href;photo.alt=a.querySelector('img').alt;
-      viewerPrev.disabled=current===0;viewerNext.disabled=current===shots.length-1;
-      dialog.setAttribute('aria-label',photo.alt);
+      current=Math.max(0,Math.min(activeShots.length-1,i));
+      const a=activeShots[current], thumb=a.querySelector('img'), token=++imageToken;
+      photo.alt=thumb.alt;
+      // Present the already-loaded thumbnail immediately, then replace it with the full photograph.
+      photo.src=thumb.currentSrc||thumb.src;
+      if(photo.src!==a.href){
+        const full=new Image();
+        full.onload=()=>{if(token===imageToken&&dialog.open)photo.src=a.href;};
+        full.src=a.href;
+      }
+      viewerPrev.disabled=current===0;
+      viewerNext.disabled=current===activeShots.length-1;
+      counter.textContent=activeShots.length===1?'Baibai (白白)':(current+1)+' / '+activeShots.length;
+      dialog.setAttribute('aria-label','Photo viewer: '+photo.alt);
     };
+    const open=(a,group)=>{
+      restoreFocus=a;activeShots=group;
+      dialog.classList.toggle('is-single',group.length===1);
+      dialog.showModal();show(group.indexOf(a));
+      closeButton.focus({preventScroll:true});
+    };
+    const plainClick=e=>!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey;
     strip.addEventListener('click',e=>{
       if(dragged){e.preventDefault();e.stopPropagation();return;}
       const a=e.target.closest('.animal-shot');
-      if(!a||!dialog.showModal||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      e.preventDefault();restoreFocus=a;show(shots.indexOf(a));dialog.showModal();
+      if(!a||!dialog.showModal||!plainClick(e))return;
+      e.preventDefault();open(a,shots);
     });
-    dialog.querySelector('.animal-dialog-close').addEventListener('click',()=>dialog.close());
+    if(bird)bird.addEventListener('click',e=>{
+      if(!dialog.showModal||!plainClick(e))return;
+      e.preventDefault();open(bird,[bird]);
+    });
+    closeButton.addEventListener('click',()=>dialog.close());
     viewerPrev.addEventListener('click',()=>show(current-1));
     viewerNext.addEventListener('click',()=>show(current+1));
     dialog.addEventListener('keydown',e=>{
-      if(e.key==='ArrowLeft'){e.preventDefault();show(current-1);}
-      if(e.key==='ArrowRight'){e.preventDefault();show(current+1);}
+      if(e.key==='ArrowLeft'&&activeShots.length>1){e.preventDefault();show(current-1);}
+      if(e.key==='ArrowRight'&&activeShots.length>1){e.preventDefault();show(current+1);}
     });
-    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
-    dialog.addEventListener('close',()=>{if(restoreFocus)restoreFocus.focus({preventScroll:true});});
+    // Swiping on the enlarged photograph changes photos without intercepting vertical page scroll.
+    let swipe=null;
+    picture.addEventListener('touchstart',e=>{if(e.touches.length===1)swipe={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+    picture.addEventListener('touchend',e=>{
+      if(!swipe||activeShots.length<2)return;
+      const t=e.changedTouches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+      swipe=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)show(current+(dx<0?1:-1));
+    },{passive:true});
+    picture.addEventListener('touchcancel',()=>{swipe=null;},{passive:true});
+    dialog.addEventListener('click',e=>{if(e.target===dialog||e.target===stage||e.target===picture)dialog.close();});
+    dialog.addEventListener('close',()=>{
+      imageToken++;photo.removeAttribute('src');
+      if(restoreFocus)restoreFocus.focus({preventScroll:true});
+    });
   })();
 
 </script>
